@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta property="og:type" content="website">
+<meta property="og:title" content="Hexo">
+<meta property="og:url" content="http://example.com/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:locale" content="en_US">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main">
+  
+    <article id="post-HG（Mercurial）信息泄露" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:39:37.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">HG（Mercurial）信息泄露</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>HG（Mercurial）信息泄露 </p>
+<p>漏洞本质</p>
+<p>不是“多了个隐藏文件夹”这么简单，而是 Mercurial 的本地仓库数据库（.hg&#x2F;）被当成静态资源放在 Web 根目录下。</p>
+<p>• 工作目录是给人看的站点文件；.hg&#x2F; 才是完整版本库。</p>
+<p>• 站点页面删除某个文件，只代表当前工作树里没有，不代表版本库里没有。</p>
+<p>• 攻击目标不是读当前 HTML，而是从暴露的元数据里重建“曾经存在过什么、每次提交是什么”。</p>
+<p>核心存储模型：三层 revlog</p>
+<p>Mercurial 底层不是 Git 的内容寻址对象，而是以 revlog（revision log）为通用结构，在上面搭三层：</p>
+<ol>
+<li>changelog（变更集日志）</li>
+</ol>
+<p>◦ 对应 .hg&#x2F;store&#x2F;00changelog.*</p>
+<p>◦ 每一条 &#x3D; 一次 commit：提交信息、作者、时间、父变更集、指向 manifest 的节点 ID。</p>
+<ol start="2">
+<li>manifest（文件清单日志）</li>
+</ol>
+<p>◦ 对应 .hg&#x2F;store&#x2F;00manifest.*</p>
+<p>◦ 对每个变更集记录：这次提交包含哪些路径，以及每个文件对应哪个 filelog 版本节点。</p>
+<ol start="3">
+<li>filelog（单文件历史）</li>
+</ol>
+<p>◦ 位于 .hg&#x2F;store&#x2F;data&#x2F;…</p>
+<p>◦ 一个被跟踪文件对应一条 filelog，保存这个文件所有历史版本的重建信息。</p>
+<p>调用链是：</p>
+<p>changeset → manifest 节点 → 文件路径 + filelog 节点 → 重建该文件某一版内容</p>
+<p>所以只拿到 fncache 只能知道“有过这个文件名”；要完整还原旧版本，最终要走到对应 filelog，并且 changelog&#x2F;manifest 能把版本关系串起来。</p>
+<p>revlog 底层机制</p>
+<p>• revlog 是 Mercurial 的基础结构，changelog、manifest、filelog 都建立在它上面。</p>
+<p>• .i 是索引，.d 是数据</p>
+<p>◦ 文件小、历史少时，索引和数据合并在一个 .i 里，没有 .d。</p>
+<p>◦ 文件大或历史多时，拆成固定长度索引的 .i 和存放内容的 .d。</p>
+<p>• 索引按版本号定长寻址，可以直接定位某个 revision，不必从头扫全部历史。</p>
+<p>• delta（增量）</p>
+<p>◦ 多数版本不存完整文件，只存从前一版本变换过来的差异。</p>
+<p>◦ 积累到一定长度会插入完整快照，避免无限叠加 delta，控制重建成本。</p>
+<p>◦ 传统模式偏向线性前向 delta；generaldelta 允许更灵活地选择基准版本，不再只绑定线性上一版。</p>
+<p>◦ sparserevlog 是 revlog 的稀疏化组织优化，属于较新的格式特性，旧版 hg 不一定能正确识别。</p>
+<p>因此 .i 不是明文 flag 文件，直接打开看到的是二进制索引和可能压缩&#x2F;增量编码的数据，不是文本。</p>
+<p>.hg&#x2F;requires</p>
+<p>requires 是仓库格式能力声明，不是普通配置。在<a target="_blank" rel="noopener" href="https://www.ctfhub.com/#/skilltree">https://www.ctfhub.com/#/skilltree</a> HG泄露 这题里面：</p>
+<p>• fncache：启用文件名缓存 store&#x2F;fncache</p>
+<p>• dotencode：与 fncache 配套的路径编码规则，决定特殊字符路径在 store&#x2F;data 下如何映射</p>
+<p>• revlogv1：使用 revlog v1 格式</p>
+<p>• generaldelta：通用增量格式</p>
+<p>• sparserevlog：稀疏 revlog 特性</p>
+<p>• store：使用传统 store 布局</p>
+<p>关键点：这些是“格式门槛”。解析端必须支持对应特性，否则会出现工具拉不全、hg 拒绝读取的情况，这也是“工具不好使，手工来”的根本原因之一。</p>
+<p>store&#x2F;fncache</p>
+<p>• 本质是文件名缓存，记录仓库中出现过的文件路径（以 data&#x2F;xxx.i 形式）。</p>
+<p>• 它是最高性价比的线索源，因为它直接把“曾经被跟踪过的文件”列出来，包括当前页面已经删掉的文件。</p>
+<p>• 注意两层转换：</p>
+<p>◦ data&#x2F;flag_xxx.txt.i 是 filelog 路径</p>
+<p>◦ 去掉 data&#x2F; 前缀和 .i 后缀，才是工作目录里的真实路径 flag_xxx.txt</p>
+<p>• fncache 不等于文件正文，它解决的是“叫什么”，不是“内容是什么”。</p>
+<p>利用分层</p>
+<p>L1：纯文件名泄露 + 静态残留</p>
+<p>• 条件：文件从页面链接&#x2F;当前树移除，但物理文件还在 Web 根。</p>
+<p>• 链路：&#x2F;.hg&#x2F;requires 确认 → &#x2F;.hg&#x2F;store&#x2F;fncache 找 flag_xxx → 请求 &#x2F;flag_xxx</p>
+<p>• 本质：这已经不依赖 hg 还原，只是 fncache 帮你发现了一个未列出的静态路径。</p>
+<p>• 这题就停在这一层。</p>
+<p>L2：filelog 可访问</p>
+<p>• 条件：根目录文件已删，但 &#x2F;.hg&#x2F;store&#x2F;data&#x2F;flag_xxx.txt.i（必要时 .d）还能拿到。</p>
+<p>• 只拿单个 filelog 还不够，要让 hg 能识别它属于哪个仓库、哪个版本，通常还要有 changelog、manifest 等基础 revlog。</p>
+<p>• 做法是按原目录结构补齐 .hg，再用 hg 读取指定版本，而不是硬从 .i 里抠字符串。</p>
+<p>L3：仓库骨架完整</p>
+<p>• 条件：00changelog、00manifest、目标 filelog 等关键文件可获取。</p>
+<p>• 效果：可以遍历提交历史，恢复任意旧版本源码，进一步找硬编码密钥、后台、漏洞点。</p>
+<p>L4：部分泄露</p>
+<p>• 只有 fncache &#x2F; dirstate &#x2F; last-message，没有关键 revlog：只能确认文件名或提交意图，不一定能还原内容。</p>
+<p>• filelog 在，但 changelog&#x2F;manifest 缺失：可能无法确定版本归属和提交关系，恢复难度明显上升。</p>
+<p>为什么工具会失效</p>
+<p>• rip-hg.pl 本质是按已知路径枚举下载，不是完整实现新版 Mercurial 协议和格式。</p>
+<p>• 新版仓库的 generaldelta、sparserevlog、dotencode 路径、.i&#x2F;.d 拆分，可能超出脚本的路径枚举逻辑。</p>
+<p>• 目录列表关闭时，脚本只能猜标准文件名，漏掉非标准或编码后的路径。</p>
+<p>• 本地 hg 版本不支持 requires 里的特性时，即使文件下下来也读不了。</p>
+<p>• 工具成功下载 ≠ 仓库完整；很多实例只够 L1，根本不需要 L2&#x2F;L3。</p>
+<p>和 Git、SVN 的架构差异</p>
+<p>• Git：内容寻址对象（blob&#x2F;tree&#x2F;commit），核心是对象库、引用、index、reflog&#x2F;stash。</p>
+<p>• SVN 1.7+：工作副本以 wc.db 为索引，文件基线在 pristine 内容缓存里，是工作副本模型。</p>
+<p>• Mercurial：以 changelog&#x2F;manifest&#x2F;filelog 三层 revlog 为核心，fncache 是文件名缓存，dirstate 管工作目录状态。</p>
+<p>三者共同点只有一个：部署时把 VCS 元数据暴露了；存储和恢复逻辑不能混用。</p>
+<p>其他线索文件</p>
+<p>• .hg&#x2F;dirstate：工作目录状态（二进制），记录当前检出、增删改状态；适合搜文件名线索，但不是完整历史库。</p>
+<p>• .hg&#x2F;last-message.txt：最近提交信息残留，可能直接提示“add flag”。</p>
+<p>• undo.* &#x2F; store 内回滚相关文件：操作残留，可能补充历史线索，但不能默认是完整备份。</p>
+<p>• tags&#x2F;branch 缓存：辅助判断分支、标签和版本结构。</p>
+<p>深层误区</p>
+<p>• “旧版本一定能完整恢复”：不一定，取决于哪些 revlog 实际可访问。</p>
+<p>• “fncache 里有就一定在根目录”：L1 只是靶场常见情况，不是通用结论。</p>
+<p>• “.i 里一定能 grep 到 flag”：可能是二进制索引、delta、压缩数据，明文不可见。</p>
+<p>• “有 filelog 就能 hg cat”：缺少 changelog&#x2F;manifest 时，版本映射不完整。</p>
+<p>• “删除文件 &#x3D; 从版本库消失”：hg remove 只是在后续提交里移除，历史 filelog 和旧 manifest 仍可能保留。</p>
+<p>• “requires 里有 sparserevlog 就是题目难点”：它解释格式门槛，不直接等于 flag 位置。</p>
+<p>这类题的标准判断顺序</p>
+<ol>
+<li><p>确认 &#x2F;.hg&#x2F; 及 requires。</p>
+</li>
+<li><p>读 store&#x2F;fncache，提取候选敏感文件名。</p>
+</li>
+<li><p>先按 L1 试根目录静态访问。</p>
+</li>
+<li><p>404 再评估 L2&#x2F;L3：</p>
+</li>
+</ol>
+<p>◦ 看目标 filelog（.i &#x2F; .d）是否存在；</p>
+<p>◦ 看 changelog、manifest 是否可获取；</p>
+<p>◦ 按结构补齐后用支持该格式的 hg 解析。</p>
+<ol start="5">
+<li>若骨架不全，就停在“文件名&#x2F;提交信息泄露”，不要硬套完整恢复流程。</li>
+</ol>
+<p>防御本质</p>
+<p>• 发布产物与 VCS 工作目录分离，只部署运行文件，不带 .hg。</p>
+<p>• Web 层拒绝访问 .hg 等 VCS 元数据路径。</p>
+<p>• 把“提交后删除敏感文件”视为无效处理，必须从历史中清理或轮换密钥。</p>
+<p>• 核心风险不止 flag：完整历史会暴露源码、配置、凭据和漏洞逻辑。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" data-id="cmxkc2hv70001msvv9v1ee4o5" data-title="HG（Mercurial）信息泄露" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-VCS-元数据泄露：SVN-信息泄露" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:36:59.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">VCS 元数据泄露：SVN 信息泄露</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>VCS 元数据泄露：SVN 信息泄露</p>
+<p>漏洞定位</p>
+<p>属于 Web 敏感目录 &#x2F; 版本控制元数据泄露。根因通常是部署时直接把 SVN 工作副本（checkout 目录）放到了 Web 根目录，且中间件没有禁止访问 .svn 这类隐藏目录。</p>
+<p>泄露的不是 SVN 服务端仓库本身，而是客户端工作副本里的版本元数据和原始文件缓存。</p>
+<p>SVN 工作副本的本质</p>
+<p>SVN 检出后，本地目录不只是网页文件，还会保存一套工作副本元数据，用来做 diff、commit、revert、状态跟踪。只要这套目录在 Web 路径下，就可能被直接请求。</p>
+<p>关键区别：</p>
+<p>• 服务端仓库：保存完整提交历史。</p>
+<p>• 工作副本：只保存当前检出涉及到的基线信息、本地状态和 pristine 缓存，不等于完整仓库。</p>
+<p>因此，这类题能恢复的内容，通常限于该工作副本曾经检出、缓存过的文件内容。</p>
+<p>版本差异</p>
+<p>SVN 1.6 及更早</p>
+<p>每个目录下都有独立的 .svn：</p>
+<p>• .svn&#x2F;entries：明文文本清单，记录当前目录下的文件名、类型、版本、调度状态等。</p>
+<p>• .svn&#x2F;text-base&#x2F;文件名.svn-base：对应文件的基线原文。</p>
+<p>• .svn&#x2F;prop-base&#x2F;：文件属性基线。</p>
+<p>• 目录本身也有对应的条目和基线。</p>
+<p>利用特点：可以直接从 entries 看到文件名，再结合 text-base 读取旧基线内容。</p>
+<p>SVN 1.7+</p>
+<p>所有元数据集中到工作副本根目录的一个 .svn，不再每个目录都放一份。</p>
+<p>典型结构：<br>.svn&#x2F;<br>├── entries<br>├── format<br>├── wc.db<br>├── wc.db-journal      # 数据库事务临时文件，不一定存在<br>├── pristine&#x2F;<br>└── tmp&#x2F;<br>• .svn&#x2F;entries：通常只有一个格式版本号，例如 12，不再是文件列表。</p>
+<p>• .svn&#x2F;format：工作副本格式版本。</p>
+<p>• .svn&#x2F;wc.db：SQLite 数据库，是新版核心索引。</p>
+<p>• .svn&#x2F;pristine&#x2F;：内容寻址的原始文件存储。</p>
+<p>看到 entries 只有 12，不是没有信息，而是典型的新版 SVN 格式。</p>
+<p>.svn&#x2F;wc.db 的核心结构</p>
+<p>NODES &#x2F; NODES_BASE &#x2F; NODES_CURRENT</p>
+<p>记录工作副本里的路径节点，而不是文件正文。</p>
+<p>重点字段：</p>
+<p>• local_relpath：相对工作副本根的路径；空字符串表示根目录。</p>
+<p>• op_depth：操作深度。</p>
+<p>◦ 0 通常表示仓库基线层。</p>
+<p>◦ 非 0 表示本地修改、删除、新增等工作副本层。</p>
+<p>• revision：该节点对应的仓库版本号。</p>
+<p>• presence：节点存在状态，常见有：</p>
+<p>◦ normal</p>
+<p>◦ not-present</p>
+<p>◦ incomplete</p>
+<p>◦ excluded</p>
+<p>• kind：file、dir、symlink 等。</p>
+<p>• checksum：指向 pristine 内容，常见格式为 $sha1$…。</p>
+<p>NODES_BASE 更偏向基线节点，NODES_CURRENT 表示当前视图。文件被删除后，当前节点可能显示 not-present，当前行的 checksum 也可能变成 NULL，但这不等于旧内容一定不存在。</p>
+<p>PRISTINE</p>
+<p>记录 pristine 内容对象的元数据。</p>
+<p>重点字段：</p>
+<p>• checksum：内容校验和，是定位文件的主键。</p>
+<p>• size：内容字节数。</p>
+<p>• compression：是否压缩；为 NULL 通常表示未压缩。</p>
+<p>• refcount：引用计数。</p>
+<p>• md5_checksum：附加校验信息。</p>
+<p>refcount &#x3D; 0 只能说明当前没有活跃节点引用该对象，不能直接推出“内容不存在”或“文件无法访问”。历史基线、已删除文件的旧对象仍可能残留在 pristine 中。</p>
+<p>其他辅助表</p>
+<p>• ACTUAL_NODE：记录本地实际修改、属性变化、冲突信息等。</p>
+<p>• REPOSITORY &#x2F; WCROOT：记录仓库 UUID、工作副本根路径等信息。</p>
+<p>这些信息可以帮助确认它确实是 SVN 工作副本，但通常不是 flag 正文所在位置。</p>
+<p>pristine 的存储机制</p>
+<p>新版 SVN 的 pristine 是内容寻址存储（CAS），不是按原文件名保存。</p>
+<p>路径规律：<br>.svn&#x2F;pristine&#x2F;sha1前两位&#x2F;完整sha1.svn-base<br>例如 SHA1 为：<br>7dafdc847450f55c28abbffd524ed5de2ae22402<br>对应路径：<br>.svn&#x2F;pristine&#x2F;7d&#x2F;7dafdc847450f55c28abbffd524ed5de2ae22402.svn-base<br>关键点：</p>
+<p>• 文件名是内容哈希，不是 flag.txt。</p>
+<p>• 必须通过 wc.db 建立“原文件名—节点—checksum—pristine 文件”的关系。</p>
+<p>• 不能靠猜文件名构造路径。</p>
+<p>• 不同靶场实例的哈希完全独立，旧实例的路径不能复用。</p>
+<p>典型场景</p>
+<p>当前文件存在NODES 中存在对应路径，presence&#x3D;normal，并带有 checksum。该 checksum 对应 pristine 中的基线原文。</p>
+<p>如果页面文件只是题目提示，它的 .svn-base 通常只有提示文字。</p>
+<p>文件已从最新版删除</p>
+<p>这是<a target="_blank" rel="noopener" href="https://www.ctfhub.com/#/skilltree">https://www.ctfhub.com/#/skilltree</a> SVN泄露 这题的典型情况：</p>
+<p>• 网站当前访问该文件返回 404。</p>
+<p>• 当前工作树里没有这个文件。</p>
+<p>• NODES_CURRENT 中可能是 not-present，checksum 可能为 NULL。</p>
+<p>• 但旧基线节点或 PRISTINE 中仍可能保留该文件曾经的内容对象。</p>
+<p>• pristine 实体文件没有被清理时，可以直接读取。</p>
+<p>所以“当前目录看不到”和“pristine 里没有”是两件事。</p>
+<p>文件被修改</p>
+<p>旧版本内容和新版本内容可能对应不同的 pristine 对象，两者都可能残留。此时要对比不同 checksum、不同大小的 .svn-base，而不是只看当前页面文件。</p>
+<p>新增但未提交</p>
+<p>如果文件在工作副本中新增，相关内容可能出现在实际节点或 pristine 中。但它是否能被恢复，取决于服务器上的 .svn 是否完整暴露了对应数据。</p>
+<p>标准分析链路</p>
+<ol>
+<li><p>确认泄露：探测 .svn&#x2F;entries、.svn&#x2F;wc.db 是否可访问。</p>
+</li>
+<li><p>判断格式：entries 只有版本号且存在 wc.db，基本可判定为 SVN 1.7+。</p>
+</li>
+<li><p>获取索引：下载或解析 wc.db，查看路径、revision、presence、checksum。</p>
+</li>
+<li><p>枚举对象：列出 .svn&#x2F;pristine&#x2F; 下所有 .svn-base。</p>
+</li>
+<li><p>建立映射：通过 NODES 和 PRISTINE 关联原文件与哈希对象。</p>
+</li>
+<li><p>读取候选内容：重点检查非页面、体积较小、内容不像 HTML 的 .svn-base。</p>
+</li>
+<li><p>判断边界：如果 pristine 中没有目标内容，要考虑它是否从未被检出到这个工作副本，而不是继续盲猜路径。</p>
+</li>
+</ol>
+<p>常见误区</p>
+<p>• entries 只有 12 就认为没用：这是新版格式的正常现象。</p>
+<p>• 按原文件名找 flag：新版 pristine 使用哈希命名。</p>
+<p>• 把 refcount&#x3D;0 当成删除证据：它不代表实体文件一定不存在。</p>
+<p>• 只还原当前工作树：工具还原出 index.html，不代表已删除的 flag 不存在。</p>
+<p>• 认为 flag 一定明文写在 wc.db：wc.db 主要是索引，正文通常在 .svn-base 中；数据库提示二进制匹配，可能只是包含相关字节。</p>
+<p>• 手拼 pristine URL：没有可靠哈希来源时，猜路径基本无效。</p>
+<p>• 把工作副本当完整服务端仓库：本地 pristine 只覆盖工作副本涉及过的内容，不保证包含全部历史。</p>
+<p>与 Git 泄露的共性和区别</p>
+<p>共性</p>
+<p>• 都属于 VCS 元数据泄露。</p>
+<p>• 都可能残留已经从当前工作树删除的文件。</p>
+<p>• 都使用对象存储，不能只看当前页面文件。</p>
+<p>• 核心思路都是：找到元数据目录 → 解析索引 → 枚举对象 → 恢复历史内容。</p>
+<p>区别</p>
+<p>• Git：重点检查 .git&#x2F;HEAD、logs、index、对象库、提交历史、stash 等。</p>
+<p>• SVN 1.7+：重点检查 .svn&#x2F;wc.db、NODES、PRISTINE 和 .svn&#x2F;pristine&#x2F;*.svn-base。</p>
+<p>• Git 本地通常包含较完整的对象和提交链；SVN 工作副本主要保存基线和 pristine 缓存，不等同于完整仓库。</p>
+<p>防御要点</p>
+<p>• Web 根目录不要直接放 svn checkout、git clone 的完整目录。</p>
+<p>• 发布时使用导出的纯源码，不带 .svn、.git 等元数据。</p>
+<p>• Web 服务器拒绝访问点开头的 VCS 目录和相关文件。</p>
+<p>• 对 .svn、.git、.hg、.bzr 等路径做外部扫描和监控。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" data-id="cmxkc2hv90007msvv85lvf6ju" data-title="VCS 元数据泄露：SVN 信息泄露" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-Git泄露" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:34:33.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/">Git泄露</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>Git 泄露   Log &#x2F; Stash &#x2F; Index</p>
+<p>基础原理</p>
+<p>• Git 泄露：部署网站时把  .git  目录一起上传到了服务器，外部可以访问并还原整个 Git 仓库。</p>
+<p>• .git 目录：Git 的核心元数据目录，保存提交历史、暂存区（Index）、stash、HEAD 等信息，不只是当前网页文件。</p>
+<p>• 判断入口：访问 靶场地址+&#x2F;.git&#x2F;HEAD</p>
+<p>◦ 正常会显示：ref: refs&#x2F;heads&#x2F;master（或 main）</p>
+<p>◦ 个别题目是自定义路径，如 &#x2F;git&#x2F;HEAD，以题目实际情况为准。</p>
+<p>工具：git-dumper（Python 3）</p>
+<p>安装：<br>python -m pip install git-dumper<br>格式：<br>git-dumper URL DIR<br>常见坑：</p>
+<p>• 是 git-dumper（横杠），不是 git_dumper</p>
+<p>• DIR 必须写，命令不要断行</p>
+<p>• git-dumper 会自动拼接 .git&#x2F;HEAD：</p>
+<p>◦ 标准 &#x2F;.git：URL 填站点根目录 <a target="_blank" rel="noopener" href="http://xxx/">http://xxx/</a></p>
+<p>◦ 填 <a target="_blank" rel="noopener" href="http://xxx/git/">http://xxx/git/</a> 会去找 &#x2F;git&#x2F;.git&#x2F;HEAD，导致 404</p>
+<p>• 如果提示不是内部命令，使用完整路径：<br>“D:\python 3.10.11\Scripts\git-dumper.exe” http:&#x2F;&#x2F;靶场地址&#x2F; loot<br>拉取后：<br>cd loot<br>三个子题型<br>题型          flag 位置                   核心命令<br>Log           旧提交历史                git log、git show <commit-id><br>Stash        临时储藏                    git stash list、git stash show -p stash@{0}<br>Index        暂存区                       git status、git show HEAD:文件名 </p>
+<p>Log</p>
+<p>场景：flag 曾经提交，后来在最新提交里被删除。<br>git log<br>git show 旧commitID<br>找到 add flag 对应的旧提交，查看其中的 flag。最新提交删除文件，不代表旧提交里的内容也消失了。</p>
+<p>Stash</p>
+<p>场景：flag 没有提交，而是被 git stash 保存了，因此 git log 里看不到。<br>git stash list<br>git stash show -p stash@{0}<br>git stash apply stash@{0}<br>优先用 apply，不要直接用 pop；pop 会删除这条 stash。</p>
+<p>Index（暂存区）</p>
+<p>场景：工作区里已经没有文件，但暂存区或 HEAD 中仍有记录，git status 会显示 deleted。<br>dir<br>git ls-files<br>git status<br>git show HEAD:8433547125565.txt<br>也可以恢复文件：<br>git restore –staged 文件名<br>git checkout – 文件名<br>通用排查顺序</p>
+<ol>
+<li><p>访问 &#x2F;.git&#x2F;HEAD，确认是否存在 Git 泄露</p>
+</li>
+<li><p>用 git-dumper 还原仓库，每道题最好使用独立文件夹</p>
+</li>
+<li><p>git log：查提交历史（Log）</p>
+</li>
+<li><p>git stash list：查 stash（Stash）</p>
+</li>
+<li><p>git status + git ls-files：查工作区和暂存区差异（Index）</p>
+</li>
+<li><p>根据位置使用 git show、git stash show 或 apply</p>
+</li>
+</ol>
+<p>防御</p>
+<p>• 部署时不上传 .git，只发布运行所需文件</p>
+<p>• Nginx &#x2F; Apache 拦截 .git 路径</p>
+<p>• 已经泄露的 flag、密码和密钥应视为失效，及时更换</p>
+<p>• 不在 Web 根目录直接维护开发仓库</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/Git%E6%B3%84%E9%9C%B2/" data-id="cmxkc2hv50000msvv11h4djyi" data-title="Git泄露" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-备份文件下载" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:29:35.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/">备份文件下载</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>备份文件下载属于 Web 信息泄露，是 CTF 入门题。</p>
+<p>核心原理</p>
+<p>正常访问 index.php 时，服务器会执行 PHP，只返回页面文字。备份、缓存或打包文件不会被当作 PHP 执行，因此直接访问可能下载原始内容，从而泄露源码、隐藏文件名或 flag。</p>
+<p>bak 文件</p>
+<p>单文件备份。</p>
+<p>• 常见路径：</p>
+<p>◦ &#x2F;index.php.bak</p>
+<p>◦ &#x2F;index.php~</p>
+<p>◦ &#x2F;index.php.old</p>
+<p>◦ &#x2F;index.php.orig</p>
+<p>◦ &#x2F;index.php.save</p>
+<p>• 操作：浏览器直接访问并下载，再用记事本或 VS Code 打开。</p>
+<p>• 重点：不是查看网页源代码，而是打开下载的备份文件。</p>
+<p>vim 缓存</p>
+<p>交换文件，不是 .vim。</p>
+<p>• 常见路径：</p>
+<p>◦ &#x2F;.index.php.swp</p>
+<p>◦ &#x2F;.index.php.swo</p>
+<p>◦ &#x2F;.index.php.swn</p>
+<p>• 命名规则：目录 + . + 原文件名 + .swp</p>
+<p>• 操作：</p>
+<p>◦ strings .index.php.swp：直接提取可读字符串。</p>
+<p>◦ vim -r index.php：恢复文件后查看源码。</p>
+<p>.DS_Store</p>
+<p>macOS Finder 自动生成的目录元数据文件，不是直接存放 flag。</p>
+<p>• 路径：&#x2F;.DS_Store</p>
+<p>• 操作流程：</p>
+<ol>
+<li><p>下载 &#x2F;.DS_Store。</p>
+</li>
+<li><p>使用 strings .DS_Store 或 ds_store_exp 解析隐藏文件名。</p>
+</li>
+<li><p>访问解析出的文件，例如 &#x2F;随机字符串.txt，获取 flag。</p>
+</li>
+</ol>
+<p>• 注意：乱码和 noteustr 等字段属于元数据，不要当成 flag。</p>
+<p>网站源码</p>
+<p>整站打包泄露。</p>
+<p>• 常见路径：</p>
+<p>◦ &#x2F;<a target="_blank" rel="noopener" href="http://www.zip/">www.zip</a></p>
+<p>◦ &#x2F;web.zip</p>
+<p>◦ &#x2F;src.zip</p>
+<p>◦ &#x2F;backup.zip</p>
+<p>◦ &#x2F;<a target="_blank" rel="noopener" href="http://www.tar.gz/">www.tar.gz</a></p>
+<p>• 操作：下载并解压，查看 index.php、配置文件及相关源码。</p>
+<p>做题顺序</p>
+<ol>
+<li><p>先试 index.php.bak、index.php~。</p>
+</li>
+<li><p>再试 &#x2F;.index.php.swp。</p>
+</li>
+<li><p>访问 &#x2F;.DS_Store，解析隐藏文件名。</p>
+</li>
+<li><p>扫描 <a target="_blank" rel="noopener" href="http://www.zip、web.zip/">www.zip、web.zip</a> 等整站压缩包。</p>
+</li>
+<li><p>仍找不到时，再用 ffuf 或 dirsearch 扫描备份后缀。</p>
+</li>
+</ol>
+<p>易错点</p>
+<p>• vim 缓存不是 index.php.vim，而是 &#x2F;.index.php.swp。</p>
+<p>• .DS_Store 通常只提供隐藏文件名，不直接给出 flag。</p>
+<p>• 下载到二进制文件很正常，可以先用 strings 查看可读字符串。</p>
+<p>• 如果文件在子目录中，路径也要进入对应子目录。</p>
+<p>怎么防御备份 &#x2F; 源码泄露</p>
+<p>核心一句话：备份、临时文件、源码包根本不能放在 Web 可访问目录里，同时由服务器拦截。</p>
+<p>开发和编辑器习惯</p>
+<p>• .bak、~、.old、.orig、.save 不要留在网站根目录。</p>
+<p>• 不要直接在生产目录用 vim 改文件；正常退出并删除 .swp。也可以把交换文件放到 Web 目录之外。</p>
+<p>• macOS 生成的 .DS_Store 不要上传到服务器。</p>
+<p>• 在 .gitignore 中加入：<br>.DS_Store<br>*.swp<br>*.swo<br>*.bak<br>*.old<br>部署和文件管理</p>
+<p>• 上线前删除备份、测试文件和整站压缩包，如 <a target="_blank" rel="noopener" href="http://www.zip、web.zip./">www.zip、web.zip。</a></p>
+<p>• 部署时只上传运行需要的文件，不要把整个源码包丢进根目录。</p>
+<p>• 备份文件存到 Web 根目录之外，并设置最小文件权限。</p>
+<p>Nginx &#x2F; Apache 拦截</p>
+<p>禁止直接访问敏感后缀和隐藏文件，例如：</p>
+<p>• .bak、.old、.orig</p>
+<p>• .swp、.swo</p>
+<p>• .DS_Store</p>
+<p>• .zip、.tar.gz</p>
+<p>• .git</p>
+<p>Nginx 可以统一返回 403，思路如下：<br>location ~* &#x2F;.(?!well-known) { deny all; }<br>location ~* .(bak|old|orig|swp|swo|zip|tar.gz)$ { deny all; }</p>
+<p>流程和自检</p>
+<p>• 使用 Git 管理版本，不用 .bak 充当版本备份。</p>
+<p>• 上线前用 ffuf、dirsearch 扫描备份后缀，提前发现泄露。</p>
+<p>• 在 CI&#x2F;CD 或巡检中检查 Web 目录是否存在 .DS_Store、.swp、.bak 和压缩包。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/" data-id="cmxkc2hva0009msvvfncsbpyg" data-title="备份文件下载" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-PHPINFO信息泄露" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:22:49.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">PHPINFO信息泄露</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>PHPINFO 信息泄露</p>
+<p>本质</p>
+<p>本质是 phpinfo() 的输出页面残留。测试页面中写了 &lt;?php phpinfo(); ?&gt;，部署后没有删除，导致访问 phpinfo.php、info.php、test.php 等文件时，直接输出 PHP 运行环境的完整信息。</p>
+<p>泄露的核心内容</p>
+<p>• 基础环境：PHP 版本、操作系统、Apache&#x2F;Nginx 版本、已加载扩展</p>
+<p>• 路径信息：DOCUMENT_ROOT、SCRIPT_FILENAME、include_path、upload_tmp_dir</p>
+<p>• 安全配置：disable_functions、open_basedir、allow_url_fopen、allow_url_include</p>
+<p>• 服务器与环境变量：$_SERVER、$_ENV、Session、Cookie、上传临时文件及流封装配置</p>
+<p>• 页面中的测试变量、环境变量或直接写入的 flag</p>
+<p>在 CTF 中的作用</p>
+<p>PHPINFO 本身通常不是 RCE，而是给其他漏洞提供情报：</p>
+<p>• 根据 PHP 和中间件版本寻找对应 CVE</p>
+<p>• 通过 DOCUMENT_ROOT 确定 Web 根目录的绝对路径，辅助路径穿越或文件包含</p>
+<p>• 根据 disable_functions 判断命令执行的限制和绕过方向</p>
+<p>• 根据 open_basedir 判断能否跨目录读取文件</p>
+<p>• 通过上传临时路径辅助文件包含或临时文件竞态利用</p>
+<p>易混点</p>
+<p>• phpinfo() 页面是运行时输出，不是直接下载 php.ini</p>
+<p>• 页面存在不代表一定有 flag，很多时候只用于环境侦察</p>
+<p>• 它的价值在于降低后续漏洞利用的盲目性，而不是直接 getshell</p>
+<p>防御</p>
+<p>• 删除测试用的 phpinfo 页面</p>
+<p>• 禁止外部访问这类文件</p>
+<p>• 生产环境关闭不必要的调试输出和错误回显</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" data-id="cmxkc2hv90006msvvgxt26n6u" data-title="PHPINFO信息泄露" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-目录遍历" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/%E7%9B%AE%E5%BD%95%E9%81%8D%E5%8E%86/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:20:45.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/09/%E7%9B%AE%E5%BD%95%E9%81%8D%E5%8E%86/">目录遍历</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>目录遍历（目录浏览 &#x2F; Directory Listing）</p>
+<p>这里指 Web 服务器开启目录列表，不是单纯的 ..&#x2F; 任意文件读取。</p>
+<p>本质</p>
+<p>访问一个目录路径时，服务器找不到默认首页（如 index.html、index.php），又开启了目录索引，于是直接返回该目录下的文件和子目录清单，包括文件名、大小、修改时间和上级目录链接。</p>
+<p>常见成因</p>
+<p>• Apache：配置中开启 Options +Indexes</p>
+<p>• Nginx：配置 autoindex on;</p>
+<p>• IIS：开启“目录浏览”功能</p>
+<p>• 目录下缺少默认文档，服务器没有回退到 403&#x2F;404，而是列出目录内容</p>
+<p>能拿到什么</p>
+<p>• 隐藏的 flag、源码、配置文件、备份文件</p>
+<p>• &#x2F;upload&#x2F;、&#x2F;backup&#x2F;、&#x2F;static&#x2F; 等目录中的实际文件</p>
+<p>• .git&#x2F;、.svn&#x2F;、.hg&#x2F; 等 VCS 元数据目录，可作为后续利用入口</p>
+<p>在题目中的作用</p>
+<p>目录遍历通常是信息收集入口：先获得文件清单，再顺着清单进入备份文件下载、Git&#x2F;SVN&#x2F;HG 泄露等题型。</p>
+<p>易混点</p>
+<p>• 目录遍历（autoindex）：列出目录中有哪些文件</p>
+<p>• 路径穿越（Path Traversal）：通过 ..&#x2F; 等方式跳出 Web 根目录，读取任意文件</p>
+<p>两者可能同时出现，但不是同一种漏洞。有目录列表也不代表一定能穿越。</p>
+<p>防御</p>
+<p>• 关闭目录索引（-Indexes、autoindex off）</p>
+<p>• 设置默认首页</p>
+<p>• 对目录访问返回 403，而不是列出内容</p>
+<p>• 限制敏感目录的访问权限</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/%E7%9B%AE%E5%BD%95%E9%81%8D%E5%8E%86/" data-id="cmxkc2hv90008msvv8kcxhiqz" data-title="目录遍历" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+    <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/08/hello-world/" class="article-date">
+  <time class="dt-published" datetime="2026-12-08T13:09:52.734Z" itemprop="datePublished">2026-12-08</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/08/hello-world/">Hello World</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
+<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
+<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
+<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
+<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
+
+<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/08/hello-world/" data-id="cmxkc2hva000bmsvvadm02aeu" data-title="Hello World" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Categories</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">HG（Mercurial）信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">VCS 元数据泄露：SVN 信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/">Git泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/">备份文件下载</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">PHPINFO信息泄露</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

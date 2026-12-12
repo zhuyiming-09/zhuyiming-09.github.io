@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>VCS 元数据泄露：SVN 信息泄露 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="VCS 元数据泄露：SVN 信息泄露 漏洞定位 属于 Web 敏感目录 &#x2F; 版本控制元数据泄露。根因通常是部署时直接把 SVN 工作副本（checkout 目录）放到了 Web 根目录，且中间件没有禁止访问 .svn 这类隐藏目录。 泄露的不是 SVN 服务端仓库本身，而是客户端工作副本里的版本元数据和原始文件缓存。 SVN 工作副本的本质 SVN 检出后，本地目录不只是网页文件，还会保">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VCS 元数据泄露：SVN 信息泄露">
+<meta property="og:url" content="http://example.com/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="VCS 元数据泄露：SVN 信息泄露 漏洞定位 属于 Web 敏感目录 &#x2F; 版本控制元数据泄露。根因通常是部署时直接把 SVN 工作副本（checkout 目录）放到了 Web 根目录，且中间件没有禁止访问 .svn 这类隐藏目录。 泄露的不是 SVN 服务端仓库本身，而是客户端工作副本里的版本元数据和原始文件缓存。 SVN 工作副本的本质 SVN 检出后，本地目录不只是网页文件，还会保">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09T05:36:59.000Z">
+<meta property="article:modified_time" content="2026-12-10T11:35:05.469Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-VCS-元数据泄露：SVN-信息泄露" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:36:59.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      VCS 元数据泄露：SVN 信息泄露
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>VCS 元数据泄露：SVN 信息泄露</p>
+<p>漏洞定位</p>
+<p>属于 Web 敏感目录 &#x2F; 版本控制元数据泄露。根因通常是部署时直接把 SVN 工作副本（checkout 目录）放到了 Web 根目录，且中间件没有禁止访问 .svn 这类隐藏目录。</p>
+<p>泄露的不是 SVN 服务端仓库本身，而是客户端工作副本里的版本元数据和原始文件缓存。</p>
+<p>SVN 工作副本的本质</p>
+<p>SVN 检出后，本地目录不只是网页文件，还会保存一套工作副本元数据，用来做 diff、commit、revert、状态跟踪。只要这套目录在 Web 路径下，就可能被直接请求。</p>
+<p>关键区别：</p>
+<p>• 服务端仓库：保存完整提交历史。</p>
+<p>• 工作副本：只保存当前检出涉及到的基线信息、本地状态和 pristine 缓存，不等于完整仓库。</p>
+<p>因此，这类题能恢复的内容，通常限于该工作副本曾经检出、缓存过的文件内容。</p>
+<p>版本差异</p>
+<p>SVN 1.6 及更早</p>
+<p>每个目录下都有独立的 .svn：</p>
+<p>• .svn&#x2F;entries：明文文本清单，记录当前目录下的文件名、类型、版本、调度状态等。</p>
+<p>• .svn&#x2F;text-base&#x2F;文件名.svn-base：对应文件的基线原文。</p>
+<p>• .svn&#x2F;prop-base&#x2F;：文件属性基线。</p>
+<p>• 目录本身也有对应的条目和基线。</p>
+<p>利用特点：可以直接从 entries 看到文件名，再结合 text-base 读取旧基线内容。</p>
+<p>SVN 1.7+</p>
+<p>所有元数据集中到工作副本根目录的一个 .svn，不再每个目录都放一份。</p>
+<p>典型结构：<br>.svn&#x2F;<br>├── entries<br>├── format<br>├── wc.db<br>├── wc.db-journal      # 数据库事务临时文件，不一定存在<br>├── pristine&#x2F;<br>└── tmp&#x2F;<br>• .svn&#x2F;entries：通常只有一个格式版本号，例如 12，不再是文件列表。</p>
+<p>• .svn&#x2F;format：工作副本格式版本。</p>
+<p>• .svn&#x2F;wc.db：SQLite 数据库，是新版核心索引。</p>
+<p>• .svn&#x2F;pristine&#x2F;：内容寻址的原始文件存储。</p>
+<p>看到 entries 只有 12，不是没有信息，而是典型的新版 SVN 格式。</p>
+<p>.svn&#x2F;wc.db 的核心结构</p>
+<p>NODES &#x2F; NODES_BASE &#x2F; NODES_CURRENT</p>
+<p>记录工作副本里的路径节点，而不是文件正文。</p>
+<p>重点字段：</p>
+<p>• local_relpath：相对工作副本根的路径；空字符串表示根目录。</p>
+<p>• op_depth：操作深度。</p>
+<p>◦ 0 通常表示仓库基线层。</p>
+<p>◦ 非 0 表示本地修改、删除、新增等工作副本层。</p>
+<p>• revision：该节点对应的仓库版本号。</p>
+<p>• presence：节点存在状态，常见有：</p>
+<p>◦ normal</p>
+<p>◦ not-present</p>
+<p>◦ incomplete</p>
+<p>◦ excluded</p>
+<p>• kind：file、dir、symlink 等。</p>
+<p>• checksum：指向 pristine 内容，常见格式为 $sha1$…。</p>
+<p>NODES_BASE 更偏向基线节点，NODES_CURRENT 表示当前视图。文件被删除后，当前节点可能显示 not-present，当前行的 checksum 也可能变成 NULL，但这不等于旧内容一定不存在。</p>
+<p>PRISTINE</p>
+<p>记录 pristine 内容对象的元数据。</p>
+<p>重点字段：</p>
+<p>• checksum：内容校验和，是定位文件的主键。</p>
+<p>• size：内容字节数。</p>
+<p>• compression：是否压缩；为 NULL 通常表示未压缩。</p>
+<p>• refcount：引用计数。</p>
+<p>• md5_checksum：附加校验信息。</p>
+<p>refcount &#x3D; 0 只能说明当前没有活跃节点引用该对象，不能直接推出“内容不存在”或“文件无法访问”。历史基线、已删除文件的旧对象仍可能残留在 pristine 中。</p>
+<p>其他辅助表</p>
+<p>• ACTUAL_NODE：记录本地实际修改、属性变化、冲突信息等。</p>
+<p>• REPOSITORY &#x2F; WCROOT：记录仓库 UUID、工作副本根路径等信息。</p>
+<p>这些信息可以帮助确认它确实是 SVN 工作副本，但通常不是 flag 正文所在位置。</p>
+<p>pristine 的存储机制</p>
+<p>新版 SVN 的 pristine 是内容寻址存储（CAS），不是按原文件名保存。</p>
+<p>路径规律：<br>.svn&#x2F;pristine&#x2F;sha1前两位&#x2F;完整sha1.svn-base<br>例如 SHA1 为：<br>7dafdc847450f55c28abbffd524ed5de2ae22402<br>对应路径：<br>.svn&#x2F;pristine&#x2F;7d&#x2F;7dafdc847450f55c28abbffd524ed5de2ae22402.svn-base<br>关键点：</p>
+<p>• 文件名是内容哈希，不是 flag.txt。</p>
+<p>• 必须通过 wc.db 建立“原文件名—节点—checksum—pristine 文件”的关系。</p>
+<p>• 不能靠猜文件名构造路径。</p>
+<p>• 不同靶场实例的哈希完全独立，旧实例的路径不能复用。</p>
+<p>典型场景</p>
+<p>当前文件存在NODES 中存在对应路径，presence&#x3D;normal，并带有 checksum。该 checksum 对应 pristine 中的基线原文。</p>
+<p>如果页面文件只是题目提示，它的 .svn-base 通常只有提示文字。</p>
+<p>文件已从最新版删除</p>
+<p>这是<a target="_blank" rel="noopener" href="https://www.ctfhub.com/#/skilltree">https://www.ctfhub.com/#/skilltree</a> SVN泄露 这题的典型情况：</p>
+<p>• 网站当前访问该文件返回 404。</p>
+<p>• 当前工作树里没有这个文件。</p>
+<p>• NODES_CURRENT 中可能是 not-present，checksum 可能为 NULL。</p>
+<p>• 但旧基线节点或 PRISTINE 中仍可能保留该文件曾经的内容对象。</p>
+<p>• pristine 实体文件没有被清理时，可以直接读取。</p>
+<p>所以“当前目录看不到”和“pristine 里没有”是两件事。</p>
+<p>文件被修改</p>
+<p>旧版本内容和新版本内容可能对应不同的 pristine 对象，两者都可能残留。此时要对比不同 checksum、不同大小的 .svn-base，而不是只看当前页面文件。</p>
+<p>新增但未提交</p>
+<p>如果文件在工作副本中新增，相关内容可能出现在实际节点或 pristine 中。但它是否能被恢复，取决于服务器上的 .svn 是否完整暴露了对应数据。</p>
+<p>标准分析链路</p>
+<ol>
+<li><p>确认泄露：探测 .svn&#x2F;entries、.svn&#x2F;wc.db 是否可访问。</p>
+</li>
+<li><p>判断格式：entries 只有版本号且存在 wc.db，基本可判定为 SVN 1.7+。</p>
+</li>
+<li><p>获取索引：下载或解析 wc.db，查看路径、revision、presence、checksum。</p>
+</li>
+<li><p>枚举对象：列出 .svn&#x2F;pristine&#x2F; 下所有 .svn-base。</p>
+</li>
+<li><p>建立映射：通过 NODES 和 PRISTINE 关联原文件与哈希对象。</p>
+</li>
+<li><p>读取候选内容：重点检查非页面、体积较小、内容不像 HTML 的 .svn-base。</p>
+</li>
+<li><p>判断边界：如果 pristine 中没有目标内容，要考虑它是否从未被检出到这个工作副本，而不是继续盲猜路径。</p>
+</li>
+</ol>
+<p>常见误区</p>
+<p>• entries 只有 12 就认为没用：这是新版格式的正常现象。</p>
+<p>• 按原文件名找 flag：新版 pristine 使用哈希命名。</p>
+<p>• 把 refcount&#x3D;0 当成删除证据：它不代表实体文件一定不存在。</p>
+<p>• 只还原当前工作树：工具还原出 index.html，不代表已删除的 flag 不存在。</p>
+<p>• 认为 flag 一定明文写在 wc.db：wc.db 主要是索引，正文通常在 .svn-base 中；数据库提示二进制匹配，可能只是包含相关字节。</p>
+<p>• 手拼 pristine URL：没有可靠哈希来源时，猜路径基本无效。</p>
+<p>• 把工作副本当完整服务端仓库：本地 pristine 只覆盖工作副本涉及过的内容，不保证包含全部历史。</p>
+<p>与 Git 泄露的共性和区别</p>
+<p>共性</p>
+<p>• 都属于 VCS 元数据泄露。</p>
+<p>• 都可能残留已经从当前工作树删除的文件。</p>
+<p>• 都使用对象存储，不能只看当前页面文件。</p>
+<p>• 核心思路都是：找到元数据目录 → 解析索引 → 枚举对象 → 恢复历史内容。</p>
+<p>区别</p>
+<p>• Git：重点检查 .git&#x2F;HEAD、logs、index、对象库、提交历史、stash 等。</p>
+<p>• SVN 1.7+：重点检查 .svn&#x2F;wc.db、NODES、PRISTINE 和 .svn&#x2F;pristine&#x2F;*.svn-base。</p>
+<p>• Git 本地通常包含较完整的对象和提交链；SVN 工作副本主要保存基线和 pristine 缓存，不等同于完整仓库。</p>
+<p>防御要点</p>
+<p>• Web 根目录不要直接放 svn checkout、git clone 的完整目录。</p>
+<p>• 发布时使用导出的纯源码，不带 .svn、.git 等元数据。</p>
+<p>• Web 服务器拒绝访问点开头的 VCS 目录和相关文件。</p>
+<p>• 对 .svn、.git、.hg、.bzr 等路径做外部扫描和监控。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" data-id="cmxkc2hv90007msvv85lvf6ju" data-title="VCS 元数据泄露：SVN 信息泄露" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          HG（Mercurial）信息泄露
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">Git泄露</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Categories</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">HG（Mercurial）信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">VCS 元数据泄露：SVN 信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/">Git泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/">备份文件下载</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">PHPINFO信息泄露</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

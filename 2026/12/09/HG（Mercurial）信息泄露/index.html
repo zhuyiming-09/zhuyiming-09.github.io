@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>HG（Mercurial）信息泄露 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="HG（Mercurial）信息泄露  漏洞本质 不是“多了个隐藏文件夹”这么简单，而是 Mercurial 的本地仓库数据库（.hg&#x2F;）被当成静态资源放在 Web 根目录下。 • 工作目录是给人看的站点文件；.hg&#x2F; 才是完整版本库。 • 站点页面删除某个文件，只代表当前工作树里没有，不代表版本库里没有。 • 攻击目标不是读当前 HTML，而是从暴露的元数据里重建“曾经存在过什">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HG（Mercurial）信息泄露">
+<meta property="og:url" content="http://example.com/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="HG（Mercurial）信息泄露  漏洞本质 不是“多了个隐藏文件夹”这么简单，而是 Mercurial 的本地仓库数据库（.hg&#x2F;）被当成静态资源放在 Web 根目录下。 • 工作目录是给人看的站点文件；.hg&#x2F; 才是完整版本库。 • 站点页面删除某个文件，只代表当前工作树里没有，不代表版本库里没有。 • 攻击目标不是读当前 HTML，而是从暴露的元数据里重建“曾经存在过什">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09T05:39:37.000Z">
+<meta property="article:modified_time" content="2026-12-10T11:35:15.057Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-HG（Mercurial）信息泄露" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:39:37.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      HG（Mercurial）信息泄露
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>HG（Mercurial）信息泄露 </p>
+<p>漏洞本质</p>
+<p>不是“多了个隐藏文件夹”这么简单，而是 Mercurial 的本地仓库数据库（.hg&#x2F;）被当成静态资源放在 Web 根目录下。</p>
+<p>• 工作目录是给人看的站点文件；.hg&#x2F; 才是完整版本库。</p>
+<p>• 站点页面删除某个文件，只代表当前工作树里没有，不代表版本库里没有。</p>
+<p>• 攻击目标不是读当前 HTML，而是从暴露的元数据里重建“曾经存在过什么、每次提交是什么”。</p>
+<p>核心存储模型：三层 revlog</p>
+<p>Mercurial 底层不是 Git 的内容寻址对象，而是以 revlog（revision log）为通用结构，在上面搭三层：</p>
+<ol>
+<li>changelog（变更集日志）</li>
+</ol>
+<p>◦ 对应 .hg&#x2F;store&#x2F;00changelog.*</p>
+<p>◦ 每一条 &#x3D; 一次 commit：提交信息、作者、时间、父变更集、指向 manifest 的节点 ID。</p>
+<ol start="2">
+<li>manifest（文件清单日志）</li>
+</ol>
+<p>◦ 对应 .hg&#x2F;store&#x2F;00manifest.*</p>
+<p>◦ 对每个变更集记录：这次提交包含哪些路径，以及每个文件对应哪个 filelog 版本节点。</p>
+<ol start="3">
+<li>filelog（单文件历史）</li>
+</ol>
+<p>◦ 位于 .hg&#x2F;store&#x2F;data&#x2F;…</p>
+<p>◦ 一个被跟踪文件对应一条 filelog，保存这个文件所有历史版本的重建信息。</p>
+<p>调用链是：</p>
+<p>changeset → manifest 节点 → 文件路径 + filelog 节点 → 重建该文件某一版内容</p>
+<p>所以只拿到 fncache 只能知道“有过这个文件名”；要完整还原旧版本，最终要走到对应 filelog，并且 changelog&#x2F;manifest 能把版本关系串起来。</p>
+<p>revlog 底层机制</p>
+<p>• revlog 是 Mercurial 的基础结构，changelog、manifest、filelog 都建立在它上面。</p>
+<p>• .i 是索引，.d 是数据</p>
+<p>◦ 文件小、历史少时，索引和数据合并在一个 .i 里，没有 .d。</p>
+<p>◦ 文件大或历史多时，拆成固定长度索引的 .i 和存放内容的 .d。</p>
+<p>• 索引按版本号定长寻址，可以直接定位某个 revision，不必从头扫全部历史。</p>
+<p>• delta（增量）</p>
+<p>◦ 多数版本不存完整文件，只存从前一版本变换过来的差异。</p>
+<p>◦ 积累到一定长度会插入完整快照，避免无限叠加 delta，控制重建成本。</p>
+<p>◦ 传统模式偏向线性前向 delta；generaldelta 允许更灵活地选择基准版本，不再只绑定线性上一版。</p>
+<p>◦ sparserevlog 是 revlog 的稀疏化组织优化，属于较新的格式特性，旧版 hg 不一定能正确识别。</p>
+<p>因此 .i 不是明文 flag 文件，直接打开看到的是二进制索引和可能压缩&#x2F;增量编码的数据，不是文本。</p>
+<p>.hg&#x2F;requires</p>
+<p>requires 是仓库格式能力声明，不是普通配置。在<a target="_blank" rel="noopener" href="https://www.ctfhub.com/#/skilltree">https://www.ctfhub.com/#/skilltree</a> HG泄露 这题里面：</p>
+<p>• fncache：启用文件名缓存 store&#x2F;fncache</p>
+<p>• dotencode：与 fncache 配套的路径编码规则，决定特殊字符路径在 store&#x2F;data 下如何映射</p>
+<p>• revlogv1：使用 revlog v1 格式</p>
+<p>• generaldelta：通用增量格式</p>
+<p>• sparserevlog：稀疏 revlog 特性</p>
+<p>• store：使用传统 store 布局</p>
+<p>关键点：这些是“格式门槛”。解析端必须支持对应特性，否则会出现工具拉不全、hg 拒绝读取的情况，这也是“工具不好使，手工来”的根本原因之一。</p>
+<p>store&#x2F;fncache</p>
+<p>• 本质是文件名缓存，记录仓库中出现过的文件路径（以 data&#x2F;xxx.i 形式）。</p>
+<p>• 它是最高性价比的线索源，因为它直接把“曾经被跟踪过的文件”列出来，包括当前页面已经删掉的文件。</p>
+<p>• 注意两层转换：</p>
+<p>◦ data&#x2F;flag_xxx.txt.i 是 filelog 路径</p>
+<p>◦ 去掉 data&#x2F; 前缀和 .i 后缀，才是工作目录里的真实路径 flag_xxx.txt</p>
+<p>• fncache 不等于文件正文，它解决的是“叫什么”，不是“内容是什么”。</p>
+<p>利用分层</p>
+<p>L1：纯文件名泄露 + 静态残留</p>
+<p>• 条件：文件从页面链接&#x2F;当前树移除，但物理文件还在 Web 根。</p>
+<p>• 链路：&#x2F;.hg&#x2F;requires 确认 → &#x2F;.hg&#x2F;store&#x2F;fncache 找 flag_xxx → 请求 &#x2F;flag_xxx</p>
+<p>• 本质：这已经不依赖 hg 还原，只是 fncache 帮你发现了一个未列出的静态路径。</p>
+<p>• 这题就停在这一层。</p>
+<p>L2：filelog 可访问</p>
+<p>• 条件：根目录文件已删，但 &#x2F;.hg&#x2F;store&#x2F;data&#x2F;flag_xxx.txt.i（必要时 .d）还能拿到。</p>
+<p>• 只拿单个 filelog 还不够，要让 hg 能识别它属于哪个仓库、哪个版本，通常还要有 changelog、manifest 等基础 revlog。</p>
+<p>• 做法是按原目录结构补齐 .hg，再用 hg 读取指定版本，而不是硬从 .i 里抠字符串。</p>
+<p>L3：仓库骨架完整</p>
+<p>• 条件：00changelog、00manifest、目标 filelog 等关键文件可获取。</p>
+<p>• 效果：可以遍历提交历史，恢复任意旧版本源码，进一步找硬编码密钥、后台、漏洞点。</p>
+<p>L4：部分泄露</p>
+<p>• 只有 fncache &#x2F; dirstate &#x2F; last-message，没有关键 revlog：只能确认文件名或提交意图，不一定能还原内容。</p>
+<p>• filelog 在，但 changelog&#x2F;manifest 缺失：可能无法确定版本归属和提交关系，恢复难度明显上升。</p>
+<p>为什么工具会失效</p>
+<p>• rip-hg.pl 本质是按已知路径枚举下载，不是完整实现新版 Mercurial 协议和格式。</p>
+<p>• 新版仓库的 generaldelta、sparserevlog、dotencode 路径、.i&#x2F;.d 拆分，可能超出脚本的路径枚举逻辑。</p>
+<p>• 目录列表关闭时，脚本只能猜标准文件名，漏掉非标准或编码后的路径。</p>
+<p>• 本地 hg 版本不支持 requires 里的特性时，即使文件下下来也读不了。</p>
+<p>• 工具成功下载 ≠ 仓库完整；很多实例只够 L1，根本不需要 L2&#x2F;L3。</p>
+<p>和 Git、SVN 的架构差异</p>
+<p>• Git：内容寻址对象（blob&#x2F;tree&#x2F;commit），核心是对象库、引用、index、reflog&#x2F;stash。</p>
+<p>• SVN 1.7+：工作副本以 wc.db 为索引，文件基线在 pristine 内容缓存里，是工作副本模型。</p>
+<p>• Mercurial：以 changelog&#x2F;manifest&#x2F;filelog 三层 revlog 为核心，fncache 是文件名缓存，dirstate 管工作目录状态。</p>
+<p>三者共同点只有一个：部署时把 VCS 元数据暴露了；存储和恢复逻辑不能混用。</p>
+<p>其他线索文件</p>
+<p>• .hg&#x2F;dirstate：工作目录状态（二进制），记录当前检出、增删改状态；适合搜文件名线索，但不是完整历史库。</p>
+<p>• .hg&#x2F;last-message.txt：最近提交信息残留，可能直接提示“add flag”。</p>
+<p>• undo.* &#x2F; store 内回滚相关文件：操作残留，可能补充历史线索，但不能默认是完整备份。</p>
+<p>• tags&#x2F;branch 缓存：辅助判断分支、标签和版本结构。</p>
+<p>深层误区</p>
+<p>• “旧版本一定能完整恢复”：不一定，取决于哪些 revlog 实际可访问。</p>
+<p>• “fncache 里有就一定在根目录”：L1 只是靶场常见情况，不是通用结论。</p>
+<p>• “.i 里一定能 grep 到 flag”：可能是二进制索引、delta、压缩数据，明文不可见。</p>
+<p>• “有 filelog 就能 hg cat”：缺少 changelog&#x2F;manifest 时，版本映射不完整。</p>
+<p>• “删除文件 &#x3D; 从版本库消失”：hg remove 只是在后续提交里移除，历史 filelog 和旧 manifest 仍可能保留。</p>
+<p>• “requires 里有 sparserevlog 就是题目难点”：它解释格式门槛，不直接等于 flag 位置。</p>
+<p>这类题的标准判断顺序</p>
+<ol>
+<li><p>确认 &#x2F;.hg&#x2F; 及 requires。</p>
+</li>
+<li><p>读 store&#x2F;fncache，提取候选敏感文件名。</p>
+</li>
+<li><p>先按 L1 试根目录静态访问。</p>
+</li>
+<li><p>404 再评估 L2&#x2F;L3：</p>
+</li>
+</ol>
+<p>◦ 看目标 filelog（.i &#x2F; .d）是否存在；</p>
+<p>◦ 看 changelog、manifest 是否可获取；</p>
+<p>◦ 按结构补齐后用支持该格式的 hg 解析。</p>
+<ol start="5">
+<li>若骨架不全，就停在“文件名&#x2F;提交信息泄露”，不要硬套完整恢复流程。</li>
+</ol>
+<p>防御本质</p>
+<p>• 发布产物与 VCS 工作目录分离，只部署运行文件，不带 .hg。</p>
+<p>• Web 层拒绝访问 .hg 等 VCS 元数据路径。</p>
+<p>• 把“提交后删除敏感文件”视为无效处理，必须从历史中清理或轮换密钥。</p>
+<p>• 核心风险不止 flag：完整历史会暴露源码、配置、凭据和漏洞逻辑。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" data-id="cmxkc2hv70001msvv9v1ee4o5" data-title="HG（Mercurial）信息泄露" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+  
+    <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">VCS 元数据泄露：SVN 信息泄露</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Categories</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">HG（Mercurial）信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">VCS 元数据泄露：SVN 信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/">Git泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/">备份文件下载</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">PHPINFO信息泄露</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

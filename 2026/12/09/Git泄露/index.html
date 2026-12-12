@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Git泄露 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Git 泄露   Log &#x2F; Stash &#x2F; Index 基础原理 • Git 泄露：部署网站时把  .git  目录一起上传到了服务器，外部可以访问并还原整个 Git 仓库。 • .git 目录：Git 的核心元数据目录，保存提交历史、暂存区（Index）、stash、HEAD 等信息，不只是当前网页文件。 • 判断入口：访问 靶场地址+&#x2F;.git&#x2F;HEA">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Git泄露">
+<meta property="og:url" content="http://example.com/2026/12/09/Git%E6%B3%84%E9%9C%B2/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="Git 泄露   Log &#x2F; Stash &#x2F; Index 基础原理 • Git 泄露：部署网站时把  .git  目录一起上传到了服务器，外部可以访问并还原整个 Git 仓库。 • .git 目录：Git 的核心元数据目录，保存提交历史、暂存区（Index）、stash、HEAD 等信息，不只是当前网页文件。 • 判断入口：访问 靶场地址+&#x2F;.git&#x2F;HEA">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09T05:34:33.000Z">
+<meta property="article:modified_time" content="2026-12-09T05:36:28.942Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-Git泄露" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:34:33.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      Git泄露
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>Git 泄露   Log &#x2F; Stash &#x2F; Index</p>
+<p>基础原理</p>
+<p>• Git 泄露：部署网站时把  .git  目录一起上传到了服务器，外部可以访问并还原整个 Git 仓库。</p>
+<p>• .git 目录：Git 的核心元数据目录，保存提交历史、暂存区（Index）、stash、HEAD 等信息，不只是当前网页文件。</p>
+<p>• 判断入口：访问 靶场地址+&#x2F;.git&#x2F;HEAD</p>
+<p>◦ 正常会显示：ref: refs&#x2F;heads&#x2F;master（或 main）</p>
+<p>◦ 个别题目是自定义路径，如 &#x2F;git&#x2F;HEAD，以题目实际情况为准。</p>
+<p>工具：git-dumper（Python 3）</p>
+<p>安装：<br>python -m pip install git-dumper<br>格式：<br>git-dumper URL DIR<br>常见坑：</p>
+<p>• 是 git-dumper（横杠），不是 git_dumper</p>
+<p>• DIR 必须写，命令不要断行</p>
+<p>• git-dumper 会自动拼接 .git&#x2F;HEAD：</p>
+<p>◦ 标准 &#x2F;.git：URL 填站点根目录 <a target="_blank" rel="noopener" href="http://xxx/">http://xxx/</a></p>
+<p>◦ 填 <a target="_blank" rel="noopener" href="http://xxx/git/">http://xxx/git/</a> 会去找 &#x2F;git&#x2F;.git&#x2F;HEAD，导致 404</p>
+<p>• 如果提示不是内部命令，使用完整路径：<br>“D:\python 3.10.11\Scripts\git-dumper.exe” http:&#x2F;&#x2F;靶场地址&#x2F; loot<br>拉取后：<br>cd loot<br>三个子题型<br>题型          flag 位置                   核心命令<br>Log           旧提交历史                git log、git show <commit-id><br>Stash        临时储藏                    git stash list、git stash show -p stash@{0}<br>Index        暂存区                       git status、git show HEAD:文件名 </p>
+<p>Log</p>
+<p>场景：flag 曾经提交，后来在最新提交里被删除。<br>git log<br>git show 旧commitID<br>找到 add flag 对应的旧提交，查看其中的 flag。最新提交删除文件，不代表旧提交里的内容也消失了。</p>
+<p>Stash</p>
+<p>场景：flag 没有提交，而是被 git stash 保存了，因此 git log 里看不到。<br>git stash list<br>git stash show -p stash@{0}<br>git stash apply stash@{0}<br>优先用 apply，不要直接用 pop；pop 会删除这条 stash。</p>
+<p>Index（暂存区）</p>
+<p>场景：工作区里已经没有文件，但暂存区或 HEAD 中仍有记录，git status 会显示 deleted。<br>dir<br>git ls-files<br>git status<br>git show HEAD:8433547125565.txt<br>也可以恢复文件：<br>git restore –staged 文件名<br>git checkout – 文件名<br>通用排查顺序</p>
+<ol>
+<li><p>访问 &#x2F;.git&#x2F;HEAD，确认是否存在 Git 泄露</p>
+</li>
+<li><p>用 git-dumper 还原仓库，每道题最好使用独立文件夹</p>
+</li>
+<li><p>git log：查提交历史（Log）</p>
+</li>
+<li><p>git stash list：查 stash（Stash）</p>
+</li>
+<li><p>git status + git ls-files：查工作区和暂存区差异（Index）</p>
+</li>
+<li><p>根据位置使用 git show、git stash show 或 apply</p>
+</li>
+</ol>
+<p>防御</p>
+<p>• 部署时不上传 .git，只发布运行所需文件</p>
+<p>• Nginx &#x2F; Apache 拦截 .git 路径</p>
+<p>• 已经泄露的 flag、密码和密钥应视为失效，及时更换</p>
+<p>• 不在 Web 根目录直接维护开发仓库</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/Git%E6%B3%84%E9%9C%B2/" data-id="cmxkc2hv50000msvv11h4djyi" data-title="Git泄露" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          VCS 元数据泄露：SVN 信息泄露
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">备份文件下载</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Categories</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">HG（Mercurial）信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">VCS 元数据泄露：SVN 信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/">Git泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/">备份文件下载</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">PHPINFO信息泄露</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>

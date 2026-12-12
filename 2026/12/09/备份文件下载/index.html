@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>备份文件下载 | Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="备份文件下载属于 Web 信息泄露，是 CTF 入门题。 核心原理 正常访问 index.php 时，服务器会执行 PHP，只返回页面文字。备份、缓存或打包文件不会被当作 PHP 执行，因此直接访问可能下载原始内容，从而泄露源码、隐藏文件名或 flag。 bak 文件 单文件备份。 • 常见路径： ◦ &#x2F;index.php.bak ◦ &#x2F;index.php~ ◦ &#x2F;i">
+<meta property="og:type" content="article">
+<meta property="og:title" content="备份文件下载">
+<meta property="og:url" content="http://example.com/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="备份文件下载属于 Web 信息泄露，是 CTF 入门题。 核心原理 正常访问 index.php 时，服务器会执行 PHP，只返回页面文字。备份、缓存或打包文件不会被当作 PHP 执行，因此直接访问可能下载原始内容，从而泄露源码、隐藏文件名或 flag。 bak 文件 单文件备份。 • 常见路径： ◦ &#x2F;index.php.bak ◦ &#x2F;index.php~ ◦ &#x2F;i">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09T05:29:35.000Z">
+<meta property="article:modified_time" content="2026-12-09T05:33:41.549Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-备份文件下载" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/" class="article-date">
+  <time class="dt-published" datetime="2026-12-09T05:29:35.000Z" itemprop="datePublished">2026-12-09</time>
+</a>
+    
+  <div class="article-category">
+    <a class="article-category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
+  </div>
+
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 class="p-name article-title" itemprop="headline name">
+      备份文件下载
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <p>备份文件下载属于 Web 信息泄露，是 CTF 入门题。</p>
+<p>核心原理</p>
+<p>正常访问 index.php 时，服务器会执行 PHP，只返回页面文字。备份、缓存或打包文件不会被当作 PHP 执行，因此直接访问可能下载原始内容，从而泄露源码、隐藏文件名或 flag。</p>
+<p>bak 文件</p>
+<p>单文件备份。</p>
+<p>• 常见路径：</p>
+<p>◦ &#x2F;index.php.bak</p>
+<p>◦ &#x2F;index.php~</p>
+<p>◦ &#x2F;index.php.old</p>
+<p>◦ &#x2F;index.php.orig</p>
+<p>◦ &#x2F;index.php.save</p>
+<p>• 操作：浏览器直接访问并下载，再用记事本或 VS Code 打开。</p>
+<p>• 重点：不是查看网页源代码，而是打开下载的备份文件。</p>
+<p>vim 缓存</p>
+<p>交换文件，不是 .vim。</p>
+<p>• 常见路径：</p>
+<p>◦ &#x2F;.index.php.swp</p>
+<p>◦ &#x2F;.index.php.swo</p>
+<p>◦ &#x2F;.index.php.swn</p>
+<p>• 命名规则：目录 + . + 原文件名 + .swp</p>
+<p>• 操作：</p>
+<p>◦ strings .index.php.swp：直接提取可读字符串。</p>
+<p>◦ vim -r index.php：恢复文件后查看源码。</p>
+<p>.DS_Store</p>
+<p>macOS Finder 自动生成的目录元数据文件，不是直接存放 flag。</p>
+<p>• 路径：&#x2F;.DS_Store</p>
+<p>• 操作流程：</p>
+<ol>
+<li><p>下载 &#x2F;.DS_Store。</p>
+</li>
+<li><p>使用 strings .DS_Store 或 ds_store_exp 解析隐藏文件名。</p>
+</li>
+<li><p>访问解析出的文件，例如 &#x2F;随机字符串.txt，获取 flag。</p>
+</li>
+</ol>
+<p>• 注意：乱码和 noteustr 等字段属于元数据，不要当成 flag。</p>
+<p>网站源码</p>
+<p>整站打包泄露。</p>
+<p>• 常见路径：</p>
+<p>◦ &#x2F;<a target="_blank" rel="noopener" href="http://www.zip/">www.zip</a></p>
+<p>◦ &#x2F;web.zip</p>
+<p>◦ &#x2F;src.zip</p>
+<p>◦ &#x2F;backup.zip</p>
+<p>◦ &#x2F;<a target="_blank" rel="noopener" href="http://www.tar.gz/">www.tar.gz</a></p>
+<p>• 操作：下载并解压，查看 index.php、配置文件及相关源码。</p>
+<p>做题顺序</p>
+<ol>
+<li><p>先试 index.php.bak、index.php~。</p>
+</li>
+<li><p>再试 &#x2F;.index.php.swp。</p>
+</li>
+<li><p>访问 &#x2F;.DS_Store，解析隐藏文件名。</p>
+</li>
+<li><p>扫描 <a target="_blank" rel="noopener" href="http://www.zip、web.zip/">www.zip、web.zip</a> 等整站压缩包。</p>
+</li>
+<li><p>仍找不到时，再用 ffuf 或 dirsearch 扫描备份后缀。</p>
+</li>
+</ol>
+<p>易错点</p>
+<p>• vim 缓存不是 index.php.vim，而是 &#x2F;.index.php.swp。</p>
+<p>• .DS_Store 通常只提供隐藏文件名，不直接给出 flag。</p>
+<p>• 下载到二进制文件很正常，可以先用 strings 查看可读字符串。</p>
+<p>• 如果文件在子目录中，路径也要进入对应子目录。</p>
+<p>怎么防御备份 &#x2F; 源码泄露</p>
+<p>核心一句话：备份、临时文件、源码包根本不能放在 Web 可访问目录里，同时由服务器拦截。</p>
+<p>开发和编辑器习惯</p>
+<p>• .bak、~、.old、.orig、.save 不要留在网站根目录。</p>
+<p>• 不要直接在生产目录用 vim 改文件；正常退出并删除 .swp。也可以把交换文件放到 Web 目录之外。</p>
+<p>• macOS 生成的 .DS_Store 不要上传到服务器。</p>
+<p>• 在 .gitignore 中加入：<br>.DS_Store<br>*.swp<br>*.swo<br>*.bak<br>*.old<br>部署和文件管理</p>
+<p>• 上线前删除备份、测试文件和整站压缩包，如 <a target="_blank" rel="noopener" href="http://www.zip、web.zip./">www.zip、web.zip。</a></p>
+<p>• 部署时只上传运行需要的文件，不要把整个源码包丢进根目录。</p>
+<p>• 备份文件存到 Web 根目录之外，并设置最小文件权限。</p>
+<p>Nginx &#x2F; Apache 拦截</p>
+<p>禁止直接访问敏感后缀和隐藏文件，例如：</p>
+<p>• .bak、.old、.orig</p>
+<p>• .swp、.swo</p>
+<p>• .DS_Store</p>
+<p>• .zip、.tar.gz</p>
+<p>• .git</p>
+<p>Nginx 可以统一返回 403，思路如下：<br>location ~* &#x2F;.(?!well-known) { deny all; }<br>location ~* .(bak|old|orig|swp|swo|zip|tar.gz)$ { deny all; }</p>
+<p>流程和自检</p>
+<p>• 使用 Git 管理版本，不用 .bak 充当版本备份。</p>
+<p>• 上线前用 ffuf、dirsearch 扫描备份后缀，提前发现泄露。</p>
+<p>• 在 CI&#x2F;CD 或巡检中检查 Web 目录是否存在 .DS_Store、.swp、.bak 和压缩包。</p>
+
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/" data-id="cmxkc2hva0009msvvfncsbpyg" data-title="备份文件下载" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          Git泄露
+        
+      </div>
+    </a>
+  
+  
+    <a href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title">PHPINFO信息泄露</div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Categories</h3>
+    <div class="widget">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">December 2026</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">HG（Mercurial）信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">VCS 元数据泄露：SVN 信息泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/Git%E6%B3%84%E9%9C%B2/">Git泄露</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/%E5%A4%87%E4%BB%BD%E6%96%87%E4%BB%B6%E4%B8%8B%E8%BD%BD/">备份文件下载</a>
+          </li>
+        
+          <li>
+            <a href="/2026/12/09/PHPINFO%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">PHPINFO信息泄露</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
