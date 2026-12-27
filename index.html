@@ -2587,7 +2587,7 @@ document.addEventListener('DOMContentLoaded', function () {
     root: "/",
     debug: "env",
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/image/2659360.svg","topic":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/10433048.png","project":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2779789.png","banner":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/banner/books.jpg","loading":"https://api.iconify.design/eos-icons:three-dots-loading.svg?color=%231cd0fd","image_onerror":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E"},
-    lastupdate: new Date(1797754658829),
+    lastupdate: new Date(1798380275477),
     scroll_behavior: "smooth",
     cdn: {
       jquery: "https://unpkg.com/jquery@3.7.1/dist/jquery.min.js",
@@ -3053,9 +3053,340 @@ document.addEventListener('DOMContentLoaded', function () {
         
           
         
+          
+        
+          
+        
+          
+        
       
     
     
+      
+        
+          <div class='post-wrapper'>
+            
+
+<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
+<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
+  <!-- 标记文章的主要页面链接 -->
+  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/27/RCE-文件包含/">
+  
+  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="Hexo">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="name" content="RCE 文件包含">
+    <meta itemprop="description" content="">
+  </span>
+
+  <!-- 显示置顶图标（如果计算得出需要显示） -->
+  
+  
+  <!-- 显示文章头图（如果存在） -->
+  
+    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+
+  <!-- 一般场景 -->
+  
+    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
+    
+      <h2 class="article-title" itemprop="name headline">
+        <a href="/2026/12/27/RCE-%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/" itemprop="url">
+          RCE 文件包含
+        </a>
+      </h2>
+    
+    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
+    <div class="md article-desc" itemprop="articleBody">
+      
+        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
+        
+          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
+          RCE 文件包含漏洞（File Inclusion）
+
+概述
+
+文件包含（File Inclusion）是指应用程序通过引入外部文件来执行代码或展示内容。当引入的文件路径由用户输入控制且未做严格过滤时，攻击者可以包含恶意文件或敏感文件，进而导致信息泄露甚至远程代码执行（RCE）。
+PHP 中常见的包含函数：
+函数 说明include() 包含文件，出错时产生警告并继续执行include_on...
+        
+      
+    </div>
+    
+    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
+    
+      <div class="meta-v3" line_style='solid'>
+        <div>
+          <!-- 显示作者信息（如果主题设置启用） -->
+          
+            <!-- 作者结构化数据，使用schema.org的Person类型 -->
+            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
+              <meta itemprop="name" content="请设置文章作者">
+              <meta itemprop="url" content="/">
+            </span>
+
+          
+          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
+          <time class="update-time" itemprop="dateModified" 
+                datetime="2026-12-27T21:53:32+08:00" 
+                title="Dec 27, 2026">
+            2026-12-27
+          </time>
+          
+          <!-- 显示文章分类（如果需要显示） -->
+          
+            <span class="dot"></span>
+            <a class="category-link" href="/categories/RCE/">RCE</a>
+            
+            <!-- 分类的结构化数据 -->
+            
+              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                <a href="/categories/RCE/" itemprop="url"><span itemprop="name">RCE</span></a>
+              </span>
+            
+          
+          
+          <!-- 显示文章标签（如果需要显示） -->
+          
+        </div>
+        
+        <!-- 阅读更多按钮 -->
+        
+          <div>
+            <a class='readmore' href='/2026/12/27/RCE-%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/'>
+              Read More
+            </a>
+          </div>
+        
+      </div>
+    
+  
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            
+
+<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
+<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
+  <!-- 标记文章的主要页面链接 -->
+  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/27/RCE-eval执行/">
+  
+  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="Hexo">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="name" content="RCE eval执行">
+    <meta itemprop="description" content="">
+  </span>
+
+  <!-- 显示置顶图标（如果计算得出需要显示） -->
+  
+  
+  <!-- 显示文章头图（如果存在） -->
+  
+    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+
+  <!-- 一般场景 -->
+  
+    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
+    
+      <h2 class="article-title" itemprop="name headline">
+        <a href="/2026/12/27/RCE-eval%E6%89%A7%E8%A1%8C/" itemprop="url">
+          RCE eval执行
+        </a>
+      </h2>
+    
+    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
+    <div class="md article-desc" itemprop="articleBody">
+      
+        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
+        
+          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
+          RCE 之 Eval 执行漏洞笔记1. 漏洞概述eval 执行漏洞属于 RCE（Remote Code Execution，远程代码执行） 的一种常见形式。其核心成因是程序将用户可控的输入直接传入 eval() 等代码执行函数中，导致攻击者可以注入并执行任意代码。
+
+注意区分：
+
+代码执行（Code Execution）：执行语言本身的代码（如 PHP、Python、JS）。
+命令执行（Co...
+        
+      
+    </div>
+    
+    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
+    
+      <div class="meta-v3" line_style='solid'>
+        <div>
+          <!-- 显示作者信息（如果主题设置启用） -->
+          
+            <!-- 作者结构化数据，使用schema.org的Person类型 -->
+            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
+              <meta itemprop="name" content="请设置文章作者">
+              <meta itemprop="url" content="/">
+            </span>
+
+          
+          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
+          <time class="update-time" itemprop="dateModified" 
+                datetime="2026-12-27T21:39:45+08:00" 
+                title="Dec 27, 2026">
+            2026-12-27
+          </time>
+          
+          <!-- 显示文章分类（如果需要显示） -->
+          
+            <span class="dot"></span>
+            <a class="category-link" href="/categories/RCE/">RCE</a>
+            
+            <!-- 分类的结构化数据 -->
+            
+              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                <a href="/categories/RCE/" itemprop="url"><span itemprop="name">RCE</span></a>
+              </span>
+            
+          
+          
+          <!-- 显示文章标签（如果需要显示） -->
+          
+        </div>
+        
+        <!-- 阅读更多按钮 -->
+        
+          <div>
+            <a class='readmore' href='/2026/12/27/RCE-eval%E6%89%A7%E8%A1%8C/'>
+              Read More
+            </a>
+          </div>
+        
+      </div>
+    
+  
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            
+
+<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
+<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
+  <!-- 标记文章的主要页面链接 -->
+  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/27/RCE-命令注入/">
+  
+  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="Hexo">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="name" content="RCE 命令注入">
+    <meta itemprop="description" content="">
+  </span>
+
+  <!-- 显示置顶图标（如果计算得出需要显示） -->
+  
+  
+  <!-- 显示文章头图（如果存在） -->
+  
+    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+
+  <!-- 一般场景 -->
+  
+    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
+    
+      <h2 class="article-title" itemprop="name headline">
+        <a href="/2026/12/27/RCE-%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/" itemprop="url">
+          RCE 命令注入
+        </a>
+      </h2>
+    
+    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
+    <div class="md article-desc" itemprop="articleBody">
+      
+        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
+        
+          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
+          RCE 命令注入全知识点与过滤绕过总结一、 命令注入基础原理1.1 什么是命令注入命令注入（Command Injection）是指应用程序在调用系统命令时，将用户可控的输入拼接到了命令字符串中，且未做严格过滤或转义，导致攻击者可以执行任意系统命令。
+典型漏洞代码（PHP）：
+123$ip = $_GET[&#x27;ip&#x27;];$cmd = &quot;ping -c 4 &#12...
+        
+      
+    </div>
+    
+    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
+    
+      <div class="meta-v3" line_style='solid'>
+        <div>
+          <!-- 显示作者信息（如果主题设置启用） -->
+          
+            <!-- 作者结构化数据，使用schema.org的Person类型 -->
+            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
+              <meta itemprop="name" content="请设置文章作者">
+              <meta itemprop="url" content="/">
+            </span>
+
+          
+          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
+          <time class="update-time" itemprop="dateModified" 
+                datetime="2026-12-27T21:33:44+08:00" 
+                title="Dec 27, 2026">
+            2026-12-27
+          </time>
+          
+          <!-- 显示文章分类（如果需要显示） -->
+          
+            <span class="dot"></span>
+            <a class="category-link" href="/categories/RCE/">RCE</a>
+            
+            <!-- 分类的结构化数据 -->
+            
+              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                <a href="/categories/RCE/" itemprop="url"><span itemprop="name">RCE</span></a>
+              </span>
+            
+          
+          
+          <!-- 显示文章标签（如果需要显示） -->
+          
+        </div>
+        
+        <!-- 阅读更多按钮 -->
+        
+          <div>
+            <a class='readmore' href='/2026/12/27/RCE-%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/'>
+              Read More
+            </a>
+          </div>
+        
+      </div>
+    
+  
+</div>
+
+          </div>
+        
       
         
           <div class='post-wrapper'>
@@ -3837,331 +4168,6 @@ SQL 接口：接收 SQL 并返回结果
           </div>
         
       
-        
-          <div class='post-wrapper'>
-            
-
-<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
-<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
-  <!-- 标记文章的主要页面链接 -->
-  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/20/SQL布尔盲注/">
-  
-  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="Hexo">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-    <meta itemprop="name" content="SQL布尔盲注">
-    <meta itemprop="description" content="">
-  </span>
-
-  <!-- 显示置顶图标（如果计算得出需要显示） -->
-  
-  
-  <!-- 显示文章头图（如果存在） -->
-  
-    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-
-  <!-- 一般场景 -->
-  
-    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
-    
-      <h2 class="article-title" itemprop="name headline">
-        <a href="/2026/12/20/SQL%E5%B8%83%E5%B0%94%E7%9B%B2%E6%B3%A8/" itemprop="url">
-          SQL布尔盲注
-        </a>
-      </h2>
-    
-    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
-    <div class="md article-desc" itemprop="articleBody">
-      
-        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
-        
-          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          SQL 布尔盲注 
-一、 什么是布尔盲注？
-定义：当 Web 应用存在 SQL 注入漏洞，但页面既不回显数据库的数据，也不回显具体的报错信息时，通过构造 SQL 逻辑判断语句（如 1&#x3D;1 或 1&#x3D;2），利用页面内容的差异（显示“正常”或“异常”）来推断数据内容的技术。核心思想：将“查数据”变成“问问题”。每次向数据库问一个是非题（True&#x2F;False），通过返回...
-        
-      
-    </div>
-    
-    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
-    
-      <div class="meta-v3" line_style='solid'>
-        <div>
-          <!-- 显示作者信息（如果主题设置启用） -->
-          
-            <!-- 作者结构化数据，使用schema.org的Person类型 -->
-            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
-              <meta itemprop="name" content="请设置文章作者">
-              <meta itemprop="url" content="/">
-            </span>
-
-          
-          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
-          <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-20T15:30:51+08:00" 
-                title="Dec 20, 2026">
-            2026-12-20
-          </time>
-          
-          <!-- 显示文章分类（如果需要显示） -->
-          
-            <span class="dot"></span>
-            <a class="category-link" href="/categories/SQL%E6%B3%A8%E5%85%A5/">SQL注入</a>
-            
-            <!-- 分类的结构化数据 -->
-            
-              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                <a href="/categories/SQL%E6%B3%A8%E5%85%A5/" itemprop="url"><span itemprop="name">SQL注入</span></a>
-              </span>
-            
-          
-          
-          <!-- 显示文章标签（如果需要显示） -->
-          
-        </div>
-        
-        <!-- 阅读更多按钮 -->
-        
-          <div>
-            <a class='readmore' href='/2026/12/20/SQL%E5%B8%83%E5%B0%94%E7%9B%B2%E6%B3%A8/'>
-              Read More
-            </a>
-          </div>
-        
-      </div>
-    
-  
-</div>
-
-          </div>
-        
-      
-        
-          <div class='post-wrapper'>
-            
-
-<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
-<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
-  <!-- 标记文章的主要页面链接 -->
-  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/09/HG（Mercurial）信息泄露/">
-  
-  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="Hexo">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-    <meta itemprop="name" content="HG（Mercurial）信息泄露">
-    <meta itemprop="description" content="">
-  </span>
-
-  <!-- 显示置顶图标（如果计算得出需要显示） -->
-  
-  
-  <!-- 显示文章头图（如果存在） -->
-  
-    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-
-  <!-- 一般场景 -->
-  
-    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
-    
-      <h2 class="article-title" itemprop="name headline">
-        <a href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" itemprop="url">
-          HG（Mercurial）信息泄露
-        </a>
-      </h2>
-    
-    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
-    <div class="md article-desc" itemprop="articleBody">
-      
-        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
-        
-          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          HG（Mercurial）信息泄露 
-漏洞本质
- Mercurial 的本地仓库数据库（.hg&#x2F;）被当成静态资源放在 Web 根目录下。
-• 工作目录是给人看的 站点文件；.hg&#x2F; 才是完整版本库。
-• 站点页面删除某个文件，只代表当前工作树里没有，不代表版本库里没有。
-• 攻击目标不是读当前 HTML，而是从暴露的元数据里重建“曾经存在过什么、每次提交是什么”。
-核心存...
-        
-      
-    </div>
-    
-    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
-    
-      <div class="meta-v3" line_style='solid'>
-        <div>
-          <!-- 显示作者信息（如果主题设置启用） -->
-          
-            <!-- 作者结构化数据，使用schema.org的Person类型 -->
-            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
-              <meta itemprop="name" content="请设置文章作者">
-              <meta itemprop="url" content="/">
-            </span>
-
-          
-          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
-          <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-12T19:57:14+08:00" 
-                title="Dec 12, 2026">
-            2026-12-12
-          </time>
-          
-          <!-- 显示文章分类（如果需要显示） -->
-          
-            <span class="dot"></span>
-            <a class="category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
-            
-            <!-- 分类的结构化数据 -->
-            
-              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                <a href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" itemprop="url"><span itemprop="name">信息泄露</span></a>
-              </span>
-            
-          
-          
-          <!-- 显示文章标签（如果需要显示） -->
-          
-        </div>
-        
-        <!-- 阅读更多按钮 -->
-        
-          <div>
-            <a class='readmore' href='/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/'>
-              Read More
-            </a>
-          </div>
-        
-      </div>
-    
-  
-</div>
-
-          </div>
-        
-      
-        
-          <div class='post-wrapper'>
-            
-
-<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
-<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
-  <!-- 标记文章的主要页面链接 -->
-  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/09/VCS-元数据泄露：SVN-信息泄露/">
-  
-  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="Hexo">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-    <meta itemprop="name" content="VCS 元数据泄露：SVN 信息泄露">
-    <meta itemprop="description" content="">
-  </span>
-
-  <!-- 显示置顶图标（如果计算得出需要显示） -->
-  
-  
-  <!-- 显示文章头图（如果存在） -->
-  
-    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-
-  <!-- 一般场景 -->
-  
-    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
-    
-      <h2 class="article-title" itemprop="name headline">
-        <a href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" itemprop="url">
-          VCS 元数据泄露：SVN 信息泄露
-        </a>
-      </h2>
-    
-    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
-    <div class="md article-desc" itemprop="articleBody">
-      
-        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
-        
-          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          VCS 元数据泄露：SVN 信息泄露
-漏洞定位
-属于 Web 敏感目录 &#x2F; 版本控制元数据泄露。根因通常是部署时直接把 SVN 工作副本（checkout 目录）放到了 Web 根目录，且中间件没有禁止访问 .svn 这类隐藏目录。
-泄露的不是 SVN 服务端仓库本身，而是客户端工作副本里的版本元数据和原始文件缓存。
-SVN 工作副本的本质
-SVN 检出后，本地目录不只是网页文件，...
-        
-      
-    </div>
-    
-    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
-    
-      <div class="meta-v3" line_style='solid'>
-        <div>
-          <!-- 显示作者信息（如果主题设置启用） -->
-          
-            <!-- 作者结构化数据，使用schema.org的Person类型 -->
-            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
-              <meta itemprop="name" content="请设置文章作者">
-              <meta itemprop="url" content="/">
-            </span>
-
-          
-          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
-          <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-10T19:35:05+08:00" 
-                title="Dec 10, 2026">
-            2026-12-10
-          </time>
-          
-          <!-- 显示文章分类（如果需要显示） -->
-          
-            <span class="dot"></span>
-            <a class="category-link" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/">信息泄露</a>
-            
-            <!-- 分类的结构化数据 -->
-            
-              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                <a href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" itemprop="url"><span itemprop="name">信息泄露</span></a>
-              </span>
-            
-          
-          
-          <!-- 显示文章标签（如果需要显示） -->
-          
-        </div>
-        
-        <!-- 阅读更多按钮 -->
-        
-          <div>
-            <a class='readmore' href='/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/'>
-              Read More
-            </a>
-          </div>
-        
-      </div>
-    
-  
-</div>
-
-          </div>
-        
-      
     
   </section>
   
@@ -4269,6 +4275,11 @@ SVN 检出后，本地目录不只是网页文件，...
       <ul class="entry navigation">
         
           <li><a class="flat-box"
+            title="/categories/RCE/" href="/categories/RCE/"
+            active-action="action-categoriesRCE"
+            ><div class='name'>RCE</div><div class='badge'>(3)</div></a></li>
+        
+          <li><a class="flat-box"
             title="/categories/SQL%E6%B3%A8%E5%85%A5/" href="/categories/SQL%E6%B3%A8%E5%85%A5/"
             active-action="action-categoriesSQLE6B3A8E585A5"
             ><div class='name'>SQL注入</div><div class='badge'>(8)</div></a></li>
@@ -4314,7 +4325,7 @@ SVN 检出后，本地目录不只是网页文件，...
 
 
   <div class='content'>
-    <widget class="widget-wrapper recent post-list"><div class="widget-body fs14"><a class="item title" href="/2026/12/20/SQL-UA%E6%B3%A8%E5%85%A5/"><span class="title">SQL_UA注入</span></a><a class="item title" href="/2026/12/20/SQL-Cookie%E6%B3%A8%E5%85%A5/"><span class="title">SQL_Cookie注入</span></a><a class="item title" href="/2026/12/20/MYSQL/"><span class="title">MYSQL</span></a><a class="item title" href="/2026/12/20/SQL%E6%97%B6%E9%97%B4%E7%9B%B2%E6%B3%A8/"><span class="title">SQL时间盲注</span></a><a class="item title" href="/2026/12/20/%E6%95%B4%E6%95%B0%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/"><span class="title">整数型SQL注入</span></a><a class="item title" href="/2026/12/20/%E5%AD%97%E7%AC%A6%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/"><span class="title">字符型SQL注入</span></a><a class="item title" href="/2026/12/20/SQL%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/"><span class="title">SQL报错注入</span></a><a class="item title" href="/2026/12/20/SQL%E5%B8%83%E5%B0%94%E7%9B%B2%E6%B3%A8/"><span class="title">SQL布尔盲注</span></a><a class="item title" href="/2026/12/09/HG%EF%BC%88Mercurial%EF%BC%89%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/"><span class="title">HG（Mercurial）信息泄露</span></a><a class="item title" href="/2026/12/09/VCS-%E5%85%83%E6%95%B0%E6%8D%AE%E6%B3%84%E9%9C%B2%EF%BC%9ASVN-%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/"><span class="title">VCS 元数据泄露：SVN 信息泄露</span></a></div></widget>
+    <widget class="widget-wrapper recent post-list"><div class="widget-body fs14"><a class="item title" href="/2026/12/27/RCE-%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/"><span class="title">RCE 文件包含</span></a><a class="item title" href="/2026/12/27/RCE-eval%E6%89%A7%E8%A1%8C/"><span class="title">RCE eval执行</span></a><a class="item title" href="/2026/12/27/RCE-%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/"><span class="title">RCE 命令注入</span></a><a class="item title" href="/2026/12/20/SQL-UA%E6%B3%A8%E5%85%A5/"><span class="title">SQL_UA注入</span></a><a class="item title" href="/2026/12/20/SQL-Cookie%E6%B3%A8%E5%85%A5/"><span class="title">SQL_Cookie注入</span></a><a class="item title" href="/2026/12/20/MYSQL/"><span class="title">MYSQL</span></a><a class="item title" href="/2026/12/20/SQL%E6%97%B6%E9%97%B4%E7%9B%B2%E6%B3%A8/"><span class="title">SQL时间盲注</span></a><a class="item title" href="/2026/12/20/%E6%95%B4%E6%95%B0%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/"><span class="title">整数型SQL注入</span></a><a class="item title" href="/2026/12/20/%E5%AD%97%E7%AC%A6%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/"><span class="title">字符型SQL注入</span></a><a class="item title" href="/2026/12/20/SQL%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/"><span class="title">SQL报错注入</span></a></div></widget>
   </div>
 </section>
 
