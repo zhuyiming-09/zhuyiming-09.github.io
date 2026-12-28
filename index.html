@@ -2587,7 +2587,7 @@ document.addEventListener('DOMContentLoaded', function () {
     root: "/",
     debug: "env",
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1761982841160/media/placeholder/image/2659360.svg","topic":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/10433048.png","project":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/image/2779789.png","banner":"https://gcore.jsdelivr.net/gh/cdn-x/placeholder@1.0.12/banner/books.jpg","loading":"https://api.iconify.design/eos-icons:three-dots-loading.svg?color=%231cd0fd","image_onerror":"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2rem' height='2rem' viewBox='0 0 24 24'%3E%3C!-- Icon from Solar by 480 Design - https://creativecommons.org/licenses/by/4.0/ --%3E%3Cpath fill='%23F44336' d='M22 12.698c-.002 1.47-.013 2.718-.096 3.743c-.097 1.19-.296 2.184-.74 3.009a4.2 4.2 0 0 1-.73.983c-.833.833-1.893 1.21-3.237 1.39C15.884 22 14.2 22 12.053 22h-.106c-2.148 0-3.83 0-5.144-.177c-1.343-.18-2.404-.557-3.236-1.39c-.738-.738-1.12-1.656-1.322-2.795c-.2-1.12-.236-2.512-.243-4.241Q1.999 12.737 2 12v-.054c0-2.148 0-3.83.177-5.144c.18-1.343.557-2.404 1.39-3.236s1.893-1.21 3.236-1.39c1.168-.157 2.67-.175 4.499-.177a.697.697 0 1 1 0 1.396c-1.855.002-3.234.018-4.313.163c-1.189.16-1.906.464-2.436.994S3.72 5.8 3.56 6.99C3.397 8.2 3.395 9.788 3.395 12v.784l.932-.814a2.14 2.14 0 0 1 2.922.097l3.99 3.99a1.86 1.86 0 0 0 2.385.207l.278-.195a2.79 2.79 0 0 1 3.471.209l2.633 2.37c.265-.557.423-1.288.507-2.32c.079-.972.09-2.152.091-3.63a.698.698 0 0 1 1.396 0' opacity='.5'/%3E%3Cpath fill='%23F44336' fill-rule='evenodd' d='M17.5 11c-2.121 0-3.182 0-3.841-.659S13 8.621 13 6.5s0-3.182.659-3.841S15.379 2 17.5 2s3.182 0 3.841.659S22 4.379 22 6.5s0 3.182-.659 3.841S19.621 11 17.5 11m-1.47-7.03a.75.75 0 1 0-1.06 1.06l1.47 1.47l-1.47 1.47a.75.75 0 0 0 1.06 1.06l1.47-1.47l1.47 1.47a.75.75 0 1 0 1.06-1.06L18.56 6.5l1.47-1.47a.75.75 0 0 0-1.06-1.06L17.5 5.44z' clip-rule='evenodd'/%3E%3C/svg%3E"},
-    lastupdate: new Date(1798380275477),
+    lastupdate: new Date(1798458971481),
     scroll_behavior: "smooth",
     cdn: {
       jquery: "https://unpkg.com/jquery@3.7.1/dist/jquery.min.js",
@@ -3059,9 +3059,225 @@ document.addEventListener('DOMContentLoaded', function () {
         
           
         
+          
+        
+          
+        
       
     
     
+      
+        
+          <div class='post-wrapper'>
+            
+
+<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
+<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
+  <!-- 标记文章的主要页面链接 -->
+  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/28/储存型XSS/">
+  
+  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="Hexo">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="name" content="储存型XSS">
+    <meta itemprop="description" content="">
+  </span>
+
+  <!-- 显示置顶图标（如果计算得出需要显示） -->
+  
+  
+  <!-- 显示文章头图（如果存在） -->
+  
+    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+
+  <!-- 一般场景 -->
+  
+    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
+    
+      <h2 class="article-title" itemprop="name headline">
+        <a href="/2026/12/28/%E5%82%A8%E5%AD%98%E5%9E%8BXSS/" itemprop="url">
+          储存型XSS
+        </a>
+      </h2>
+    
+    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
+    <div class="md article-desc" itemprop="articleBody">
+      
+        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
+        
+          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
+          储存型 XSS（Stored XSS）知识点笔记1. 概念定义储存型 XSS（又称持久型 XSS）是跨站脚本攻击（XSS）中危害较大的一种类型。其核心特征是：攻击者提交的恶意脚本被永久存储在目标服务器（如数据库、文件系统、缓存等），当其他用户正常访问该页面时，服务器将恶意脚本作为页面内容返回，并在受害者浏览器中自动执行。
+2. 攻击流程
+注入：攻击者通过表单（评论、昵称、留言板等）提交包含恶...
+        
+      
+    </div>
+    
+    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
+    
+      <div class="meta-v3" line_style='solid'>
+        <div>
+          <!-- 显示作者信息（如果主题设置启用） -->
+          
+            <!-- 作者结构化数据，使用schema.org的Person类型 -->
+            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
+              <meta itemprop="name" content="请设置文章作者">
+              <meta itemprop="url" content="/">
+            </span>
+
+          
+          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
+          <time class="update-time" itemprop="dateModified" 
+                datetime="2026-12-28T19:52:59+08:00" 
+                title="Dec 28, 2026">
+            2026-12-28
+          </time>
+          
+          <!-- 显示文章分类（如果需要显示） -->
+          
+            <span class="dot"></span>
+            <a class="category-link" href="/categories/XSS/">XSS</a>
+            
+            <!-- 分类的结构化数据 -->
+            
+              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                <a href="/categories/XSS/" itemprop="url"><span itemprop="name">XSS</span></a>
+              </span>
+            
+          
+          
+          <!-- 显示文章标签（如果需要显示） -->
+          
+        </div>
+        
+        <!-- 阅读更多按钮 -->
+        
+          <div>
+            <a class='readmore' href='/2026/12/28/%E5%82%A8%E5%AD%98%E5%9E%8BXSS/'>
+              Read More
+            </a>
+          </div>
+        
+      </div>
+    
+  
+</div>
+
+          </div>
+        
+      
+        
+          <div class='post-wrapper'>
+            
+
+<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
+<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
+  <!-- 标记文章的主要页面链接 -->
+  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/28/反射型XSS/">
+  
+  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
+  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="Hexo">
+  </span>
+  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+    <meta itemprop="name" content="反射型XSS">
+    <meta itemprop="description" content="">
+  </span>
+
+  <!-- 显示置顶图标（如果计算得出需要显示） -->
+  
+  
+  <!-- 显示文章头图（如果存在） -->
+  
+    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
+    <span hidden>
+      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
+    </span>
+  
+
+  <!-- 一般场景 -->
+  
+    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
+    
+      <h2 class="article-title" itemprop="name headline">
+        <a href="/2026/12/28/%E5%8F%8D%E5%B0%84%E5%9E%8BXSS/" itemprop="url">
+          反射型XSS
+        </a>
+      </h2>
+    
+    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
+    <div class="md article-desc" itemprop="articleBody">
+      
+        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
+        
+          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
+          反射型 XSS (Reflected XSS)1. 什么是反射型 XSS？反射型 XSS（Non-persistent XSS，非持久型跨站脚本攻击）是指恶意脚本不存储在服务器端，而是通过诱导受害者点击恶意链接（或提交表单），将 Payload 发送给服务器，服务器将其直接“反射”回响应页面并在受害者浏览器中执行的漏洞。
+核心特征
+非持久性：恶意代码仅存在于单次 HTTP 请求&#x2F;响...
+        
+      
+    </div>
+    
+    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
+    
+      <div class="meta-v3" line_style='solid'>
+        <div>
+          <!-- 显示作者信息（如果主题设置启用） -->
+          
+            <!-- 作者结构化数据，使用schema.org的Person类型 -->
+            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
+              <meta itemprop="name" content="请设置文章作者">
+              <meta itemprop="url" content="/">
+            </span>
+
+          
+          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
+          <time class="update-time" itemprop="dateModified" 
+                datetime="2026-12-28T19:50:01+08:00" 
+                title="Dec 28, 2026">
+            2026-12-28
+          </time>
+          
+          <!-- 显示文章分类（如果需要显示） -->
+          
+            <span class="dot"></span>
+            <a class="category-link" href="/categories/XSS/">XSS</a>
+            
+            <!-- 分类的结构化数据 -->
+            
+              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
+                <a href="/categories/XSS/" itemprop="url"><span itemprop="name">XSS</span></a>
+              </span>
+            
+          
+          
+          <!-- 显示文章标签（如果需要显示） -->
+          
+        </div>
+        
+        <!-- 阅读更多按钮 -->
+        
+          <div>
+            <a class='readmore' href='/2026/12/28/%E5%8F%8D%E5%B0%84%E5%9E%8BXSS/'>
+              Read More
+            </a>
+          </div>
+        
+      </div>
+    
+  
+</div>
+
+          </div>
+        
       
         
           <div class='post-wrapper'>
@@ -3218,12 +3434,12 @@ PHP 中常见的包含函数：
         <!-- 若既没有摘要也没有描述，则使用文章内容 -->
         
           <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          RCE 之 Eval 执行漏洞笔记1. 漏洞概述eval 执行漏洞属于 RCE（Remote Code Execution，远程代码执行） 的一种常见形式。其核心成因是程序将用户可控的输入直接传入 eval() 等代码执行函数中，导致攻击者可以注入并执行任意代码。
+          RCE Eval 执行漏洞1. 漏洞概述eval 执行漏洞属于 RCE（Remote Code Execution，远程代码执行） 的一种常见形式。其核心成因是程序将用户可控的输入直接传入 eval() 等代码执行函数中，导致攻击者可以注入并执行任意代码。
 
 注意区分：
 
 代码执行（Code Execution）：执行语言本身的代码（如 PHP、Python、JS）。
-命令执行（Co...
+命令执行（Comman...
         
       
     </div>
@@ -3244,9 +3460,9 @@ PHP 中常见的包含函数：
           
           <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
           <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-27T21:39:45+08:00" 
-                title="Dec 27, 2026">
-            2026-12-27
+                datetime="2026-12-28T19:54:05+08:00" 
+                title="Dec 28, 2026">
+            2026-12-28
           </time>
           
           <!-- 显示文章分类（如果需要显示） -->
@@ -3327,9 +3543,9 @@ PHP 中常见的包含函数：
         <!-- 若既没有摘要也没有描述，则使用文章内容 -->
         
           <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          RCE 命令注入全知识点与过滤绕过总结一、 命令注入基础原理1.1 什么是命令注入命令注入（Command Injection）是指应用程序在调用系统命令时，将用户可控的输入拼接到了命令字符串中，且未做严格过滤或转义，导致攻击者可以执行任意系统命令。
+          RCE 命令注入一、 命令注入基础原理1.1 什么是命令注入命令注入（Command Injection）是指应用程序在调用系统命令时，将用户可控的输入拼接到了命令字符串中，且未做严格过滤或转义，导致攻击者可以执行任意系统命令。
 典型漏洞代码（PHP）：
-123$ip = $_GET[&#x27;ip&#x27;];$cmd = &quot;ping -c 4 &#12...
+123$ip = $_GET[&#x27;ip&#x27;];$cmd = &quot;ping -c 4 &#123;$ip&#125;...
         
       
     </div>
@@ -3350,9 +3566,9 @@ PHP 中常见的包含函数：
           
           <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
           <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-27T21:33:44+08:00" 
-                title="Dec 27, 2026">
-            2026-12-27
+                datetime="2026-12-28T19:54:17+08:00" 
+                title="Dec 28, 2026">
+            2026-12-28
           </time>
           
           <!-- 显示文章分类（如果需要显示） -->
@@ -3654,7 +3870,7 @@ UA 注入：指攻击者通过伪造 HTTP 请求头中的 User-Agent 字段，�
         <!-- 若既没有摘要也没有描述，则使用文章内容 -->
         
           <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          MySQL 结构笔记一、整体逻辑架构（SQL 执行流程）MySQL 采用 C&#x2F;S 架构，逻辑上分为三层：
+          MySQL 结构一、整体逻辑架构（SQL 执行流程）MySQL 采用 C&#x2F;S 架构，逻辑上分为三层：
 
 连接层
 
@@ -3667,7 +3883,7 @@ UA 注入：指攻击者通过伪造 HTTP 请求头中的 User-Agent 字段，�
 SQL 接口：接收 SQL 并返回结果
 解析器：词法&#x2F;语法分析，生成语法树
 优化器：选择索引、决定 join 顺序，生成执行计划
-查询缓存（8.0 已移...
+查询缓存（8.0 已移除）...
         
       
     </div>
@@ -3688,9 +3904,9 @@ SQL 接口：接收 SQL 并返回结果
           
           <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
           <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-20T16:06:27+08:00" 
-                title="Dec 20, 2026">
-            2026-12-20
+                datetime="2026-12-28T19:55:00+08:00" 
+                title="Dec 28, 2026">
+            2026-12-28
           </time>
           
           <!-- 显示文章分类（如果需要显示） -->
@@ -3951,223 +4167,6 @@ SQL 接口：接收 SQL 并返回结果
           </div>
         
       
-        
-          <div class='post-wrapper'>
-            
-
-<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
-<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
-  <!-- 标记文章的主要页面链接 -->
-  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/20/字符型SQL注入/">
-  
-  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="Hexo">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-    <meta itemprop="name" content="字符型SQL注入">
-    <meta itemprop="description" content="">
-  </span>
-
-  <!-- 显示置顶图标（如果计算得出需要显示） -->
-  
-  
-  <!-- 显示文章头图（如果存在） -->
-  
-    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-
-  <!-- 一般场景 -->
-  
-    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
-    
-      <h2 class="article-title" itemprop="name headline">
-        <a href="/2026/12/20/%E5%AD%97%E7%AC%A6%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/" itemprop="url">
-          字符型SQL注入
-        </a>
-      </h2>
-    
-    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
-    <div class="md article-desc" itemprop="articleBody">
-      
-        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
-        
-          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          字符型SQL 注入 (SQL String Injection) 
-一、 核心概念与原理
-
-什么是字符型注入？
-
-当后端的 SQL 查询语句将用户输入当做字符串处理时（通常被单引号 ‘ 或双引号 “ 包裹），就属于字符型注入。
-· 测试用例原始 SQL：select * from news where id&#x3D;’1’· 攻击者输入：1’ and 1&#x3D;1 #· 拼接后 SQL...
-        
-      
-    </div>
-    
-    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
-    
-      <div class="meta-v3" line_style='solid'>
-        <div>
-          <!-- 显示作者信息（如果主题设置启用） -->
-          
-            <!-- 作者结构化数据，使用schema.org的Person类型 -->
-            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
-              <meta itemprop="name" content="请设置文章作者">
-              <meta itemprop="url" content="/">
-            </span>
-
-          
-          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
-          <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-20T15:41:42+08:00" 
-                title="Dec 20, 2026">
-            2026-12-20
-          </time>
-          
-          <!-- 显示文章分类（如果需要显示） -->
-          
-            <span class="dot"></span>
-            <a class="category-link" href="/categories/SQL%E6%B3%A8%E5%85%A5/">SQL注入</a>
-            
-            <!-- 分类的结构化数据 -->
-            
-              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                <a href="/categories/SQL%E6%B3%A8%E5%85%A5/" itemprop="url"><span itemprop="name">SQL注入</span></a>
-              </span>
-            
-          
-          
-          <!-- 显示文章标签（如果需要显示） -->
-          
-        </div>
-        
-        <!-- 阅读更多按钮 -->
-        
-          <div>
-            <a class='readmore' href='/2026/12/20/%E5%AD%97%E7%AC%A6%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/'>
-              Read More
-            </a>
-          </div>
-        
-      </div>
-    
-  
-</div>
-
-          </div>
-        
-      
-        
-          <div class='post-wrapper'>
-            
-
-<!-- 文章预览卡片容器，使用schema.org的Article类型进行结构化数据标记 -->
-<div class="post post-v3 white-box reveal shadow floatable blur" itemscope itemtype="http://schema.org/Article">
-  <!-- 标记文章的主要页面链接 -->
-  <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/20/SQL报错注入/">
-  
-  <!-- 隐藏的发布者信息，使用schema.org的Organization类型 -->
-  <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-    <meta itemprop="name" content="Hexo">
-  </span>
-  <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-    <meta itemprop="name" content="SQL报错注入">
-    <meta itemprop="description" content="">
-  </span>
-
-  <!-- 显示置顶图标（如果计算得出需要显示） -->
-  
-  
-  <!-- 显示文章头图（如果存在） -->
-  
-    <!-- 如果没有头图，使用主题配置的默认图片作为结构化数据 -->
-    <span hidden>
-      <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/android-chrome-192x192.png">
-    </span>
-  
-
-  <!-- 一般场景 -->
-  
-    <!-- 文章标题区域，使用schema.org的name和headline属性 -->
-    
-      <h2 class="article-title" itemprop="name headline">
-        <a href="/2026/12/20/SQL%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/" itemprop="url">
-          SQL报错注入
-        </a>
-      </h2>
-    
-    <!-- 文章摘要/描述区域，使用schema.org的articleBody属性 -->
-    <div class="md article-desc" itemprop="articleBody">
-      
-        <!-- 若既没有摘要也没有描述，则使用文章内容 -->
-        
-          <!-- 主题启用自动摘要时，显示截断后的内容（200字符） -->
-          SQL 报错注入（Error-Based SQL Injection）是 SQL 注入中非常经典且高效的一种手法。它的核心思想是：利用数据库执行某些特定函数时产生的错误，将我们想要查询的数据强行拼接到错误信息中，并让 Web 应用把这条错误信息回显到前端页面上。
-一、 核心前提与适用场景
-
-报错信息回显：Web 页面必须将数据库的原始报错信息（Error Message）输出到前端。如果页面...
-        
-      
-    </div>
-    
-    <!-- 元信息区域（作者、日期、分类、标签等），仅在需要显示其中至少一项时才渲染 -->
-    
-      <div class="meta-v3" line_style='solid'>
-        <div>
-          <!-- 显示作者信息（如果主题设置启用） -->
-          
-            <!-- 作者结构化数据，使用schema.org的Person类型 -->
-            <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-              <meta itemprop="image" content="https://unpkg.com/volantis-static@0.0.1761982841160/media/org.volantis/blog/favicon/apple-touch-icon.png">
-              <meta itemprop="name" content="请设置文章作者">
-              <meta itemprop="url" content="/">
-            </span>
-
-          
-          <!-- 显示文章更新时间，使用schema.org的dateModified属性 -->
-          <time class="update-time" itemprop="dateModified" 
-                datetime="2026-12-20T15:35:53+08:00" 
-                title="Dec 20, 2026">
-            2026-12-20
-          </time>
-          
-          <!-- 显示文章分类（如果需要显示） -->
-          
-            <span class="dot"></span>
-            <a class="category-link" href="/categories/SQL%E6%B3%A8%E5%85%A5/">SQL注入</a>
-            
-            <!-- 分类的结构化数据 -->
-            
-              <span hidden itemprop="about" itemscope itemtype="http://schema.org/Thing">
-                <a href="/categories/SQL%E6%B3%A8%E5%85%A5/" itemprop="url"><span itemprop="name">SQL注入</span></a>
-              </span>
-            
-          
-          
-          <!-- 显示文章标签（如果需要显示） -->
-          
-        </div>
-        
-        <!-- 阅读更多按钮 -->
-        
-          <div>
-            <a class='readmore' href='/2026/12/20/SQL%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/'>
-              Read More
-            </a>
-          </div>
-        
-      </div>
-    
-  
-</div>
-
-          </div>
-        
-      
     
   </section>
   
@@ -4285,6 +4284,11 @@ SQL 接口：接收 SQL 并返回结果
             ><div class='name'>SQL注入</div><div class='badge'>(8)</div></a></li>
         
           <li><a class="flat-box"
+            title="/categories/XSS/" href="/categories/XSS/"
+            active-action="action-categoriesXSS"
+            ><div class='name'>XSS</div><div class='badge'>(2)</div></a></li>
+        
+          <li><a class="flat-box"
             title="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/" href="/categories/%E4%BF%A1%E6%81%AF%E6%B3%84%E9%9C%B2/"
             active-action="action-categoriesE4BFA1E681AFE6B384E99CB2"
             ><div class='name'>信息泄露</div><div class='badge'>(6)</div></a></li>
@@ -4325,7 +4329,7 @@ SQL 接口：接收 SQL 并返回结果
 
 
   <div class='content'>
-    <widget class="widget-wrapper recent post-list"><div class="widget-body fs14"><a class="item title" href="/2026/12/27/RCE-%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/"><span class="title">RCE 文件包含</span></a><a class="item title" href="/2026/12/27/RCE-eval%E6%89%A7%E8%A1%8C/"><span class="title">RCE eval执行</span></a><a class="item title" href="/2026/12/27/RCE-%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/"><span class="title">RCE 命令注入</span></a><a class="item title" href="/2026/12/20/SQL-UA%E6%B3%A8%E5%85%A5/"><span class="title">SQL_UA注入</span></a><a class="item title" href="/2026/12/20/SQL-Cookie%E6%B3%A8%E5%85%A5/"><span class="title">SQL_Cookie注入</span></a><a class="item title" href="/2026/12/20/MYSQL/"><span class="title">MYSQL</span></a><a class="item title" href="/2026/12/20/SQL%E6%97%B6%E9%97%B4%E7%9B%B2%E6%B3%A8/"><span class="title">SQL时间盲注</span></a><a class="item title" href="/2026/12/20/%E6%95%B4%E6%95%B0%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/"><span class="title">整数型SQL注入</span></a><a class="item title" href="/2026/12/20/%E5%AD%97%E7%AC%A6%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/"><span class="title">字符型SQL注入</span></a><a class="item title" href="/2026/12/20/SQL%E6%8A%A5%E9%94%99%E6%B3%A8%E5%85%A5/"><span class="title">SQL报错注入</span></a></div></widget>
+    <widget class="widget-wrapper recent post-list"><div class="widget-body fs14"><a class="item title" href="/2026/12/20/MYSQL/"><span class="title">MYSQL</span></a><a class="item title" href="/2026/12/27/RCE-%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%85%A5/"><span class="title">RCE 命令注入</span></a><a class="item title" href="/2026/12/27/RCE-eval%E6%89%A7%E8%A1%8C/"><span class="title">RCE eval执行</span></a><a class="item title" href="/2026/12/28/%E5%82%A8%E5%AD%98%E5%9E%8BXSS/"><span class="title">储存型XSS</span></a><a class="item title" href="/2026/12/28/%E5%8F%8D%E5%B0%84%E5%9E%8BXSS/"><span class="title">反射型XSS</span></a><a class="item title" href="/2026/12/27/RCE-%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB/"><span class="title">RCE 文件包含</span></a><a class="item title" href="/2026/12/20/SQL-UA%E6%B3%A8%E5%85%A5/"><span class="title">SQL_UA注入</span></a><a class="item title" href="/2026/12/20/SQL-Cookie%E6%B3%A8%E5%85%A5/"><span class="title">SQL_Cookie注入</span></a><a class="item title" href="/2026/12/20/SQL%E6%97%B6%E9%97%B4%E7%9B%B2%E6%B3%A8/"><span class="title">SQL时间盲注</span></a><a class="item title" href="/2026/12/20/%E6%95%B4%E6%95%B0%E5%9E%8BSQL%E6%B3%A8%E5%85%A5/"><span class="title">整数型SQL注入</span></a></div></widget>
   </div>
 </section>
 
